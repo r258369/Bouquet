@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Blooms - Craft a Bouquet That Speaks Your Heart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #faf0f4 0%, #f5f0fa 50%, #faf0f8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Floating Bokeh Circles */
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #faf0f4;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #e8b4d9;
+            border-radius: 4px;
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bounce-soft {
+            animation: bounceSoft 2s infinite;
+        }
+        
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Bouquet Canvas */
+        #bouquet-canvas {
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+        }
+        
+        /* Flower Card Styles */
+        .flower-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .flower-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(232, 180, 217, 0.3);
+        }
+        
+        .flower-card.selected {
+            border: 3px solid #d4a5c4;
+            background: rgba(212, 165, 196, 0.15);
+            box-shadow: 0 0 0 4px rgba(212, 165, 196, 0.2);
+        }
+        
+        /* Painted Flower SVG Styles */
+        .painted-flower {
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+        }
+        
+        /* Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #f0d4e8;
+            outline: none;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #d4a5c4;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+        
+        /* Step Indicator */
+        .step-dot {
+            transition: all 0.3s ease;
+        }
+        
+        .step-dot.active {
+            background: #d4a5c4;
+            transform: scale(1.2);
+        }
+        
+        /* Letter Paper */
+        .letter-paper {
+            background: linear-gradient(to bottom, #fff9fb 0%, #ffffff 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .letter-paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: repeating-linear-gradient(
+                transparent,
+                transparent 28px,
+                #f0d4e8 28px,
+                #f0d4e8 30px
+            );
+        }
+        
+        /* Polaroid */
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        /* Heart Particles */
+        .heart-particle {
+            position: absolute;
+            color: #d4a5c4;
+            font-size: 24px;
+            animation: floatUp 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-120px) scale(1.3); }
+        }
+        
+        /* Section Management */
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .bokeh {
+                filter: blur(20px);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Floating Bokeh Background -->
+    <div id="bokeh-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('landing')">
+                <svg class="w-8 h-8 text-rose-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="font-script text-2xl text-rose-500">Eternal Blooms</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <button onclick="showSection('landing')" class="hover:text-rose-500 transition">Home</button>
+                <button onclick="showSection('builder')" class="hover:text-rose-500 transition">Create</button>
+                <button onclick="showSection('preview')" class="hover:text-rose-500 transition">Preview</button>
+            </div>
+            <button onclick="showSection('builder')" class="bg-rose-400 text-white px-6 py-2 rounded-full hover:bg-rose-500 hover:shadow-lg transform hover:scale-105 transition">
+                Start Creating
+            </button>
+        </div>
+    </nav>
+
+    
+
+    <!-- LANDING PAGE -->
+    <section id="landing" class="section active min-h-screen pt-28 pb-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Hero -->
+            <div class="text-center mb-16 fade-in">
+                <h1 class="font-serif text-5xl md:text-7xl text-gray-800 mb-6 leading-tight">
+                    Craft a Bouquet That<br>
+                    <span class="font-script text-rose-500 text-6xl md:text-8xl">Speaks Your Heart</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+                    Create a personalized hand-painted virtual flower bouquet with a heartfelt love letter. 
+                    Share a romantic surprise that blooms forever.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="showSection('builder')" class="bg-rose-400 text-white px-10 py-4 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl hover:bg-rose-500 transform hover:scale-105 transition bounce-soft">
+                        Start Building ✨
+                    </button>
+                    <button onclick="loadSample()" class="bg-white text-rose-500 border-2 border-rose-200 px-10 py-4 rounded-full text-lg font-semibold hover:bg-rose-50 transition">
+                        View a Sample 💝
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Bouquet Display -->
+            <div class="flex justify-center mb-16">
+                <div class="relative">
+                    <canvas id="hero-bouquet" width="500" height="600" class="max-w-full h-auto"></canvas>
+                    <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 glass px-6 py-2 rounded-full text-sm text-gray-600 whitespace-nowrap">
+                        Hand-painted with love • Digital watercolors
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="glass p-8 rounded-2xl text-center hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-100 rounded-full flex items-center justify-center text-3xl">🎨</div>
+                    <h3 class="font-serif text-xl mb-2 text-gray-800">Artisan Painted</h3>
+                    <p class="text-gray-600">Each flower individually hand-painted in digital watercolor style</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-100 rounded-full flex items-center justify-center text-3xl">🌿</div>
+                    <h3 class="font-serif text-xl mb-2 text-gray-800">Natural Wrapping</h3>
+                    <p class="text-gray-600">Beautifully tied with fresh eucalyptus and natural leaf wrappers</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-100 rounded-full flex items-center justify-center text-3xl">💌</div>
+                    <h3 class="font-serif text-xl mb-2 text-gray-800">Love Letters</h3>
+                    <p class="text-gray-600">Attach a heartfelt message sealed with digital wax</p>
+                </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="glass rounded-2xl p-10 text-center mb-16 max-w-3xl mx-auto">
+                <p class="font-script text-3xl text-rose-600 mb-4">"The most romantic digital gift I've ever received!"</p>
+                <p class="text-gray-600 italic">— Sarah M., anniversary surprise recipient</p>
+                <div class="flex justify-center gap-2 mt-4 text-rose-400">★★★★★</div>
+            </div>
+
+            <footer class="text-center text-gray-500 text-sm pb-8">
+                <p class="mb-2">🔒 Your love letters are private and secure</p>
+                <p>&copy; 2026 Eternal Blooms • Made with 💕 for lovers everywhere</p>
+            </footer>
+        </div>
+    </section>
+
+    <!-- BUILDER PAGE -->
+    <section id="builder" class="section min-h-screen pt-36 pb-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-5 gap-8">
+                <!-- Left: Flower Selection -->
+                <div class="lg:col-span-3 space-y-6">
+                    <div class="glass rounded-2xl p-6">
+                        <h2 class="font-serif text-3xl mb-2 text-gray-800">Choose Your Flowers</h2>
+                        <p class="text-gray-600 mb-6">Select blooms that express your feelings. Each is hand-painted with care.</p>
+                        
+                        <!-- Names -->
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">To (Recipient's Name)</label>
+                                <input type="text" id="recipient-name" placeholder="My Dearest..." 
+                                       class="w-full px-4 py-3 rounded-lg border border-rose-200 focus:border-rose-400 focus:outline-none bg-white/60 font-serif">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">From (Your Name)</label>
+                                <input type="text" id="sender-name" placeholder="Your Secret Admirer" 
+                                       class="w-full px-4 py-3 rounded-lg border border-rose-200 focus:border-rose-400 focus:outline-none bg-white/60 font-serif">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flower Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="flower-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                    <!-- Wrapper Selection -->
+                    <div class="glass rounded-2xl p-6 mt-6">
+                        <h2 class="font-serif text-2xl mb-4 text-gray-800">Choose Wrapping Style</h2>
+                        <div class="grid grid-cols-3 gap-4">
+                            <button onclick="setWrapper('banana')" id="wrap-banana" class="wrapper-btn ring-2 ring-emerald-400 bg-emerald-50 p-3 rounded-xl flex flex-col items-center gap-2 transition hover:bg-emerald-100">
+                                <div class="w-8 h-8 rounded-full bg-[#4a7c43]"></div>
+                                <span class="font-serif text-sm">Banana Leaf</span>
+                            </button>
+                            <button onclick="setWrapper('monstera')" id="wrap-monstera" class="wrapper-btn p-3 rounded-xl flex flex-col items-center gap-2 transition hover:bg-emerald-100">
+                                <div class="w-8 h-8 rounded-full bg-[#2d5a27]"></div>
+                                <span class="font-serif text-sm">Monstera Wrap</span>
+                            </button>
+                            <button onclick="setWrapper('palm')" id="wrap-palm" class="wrapper-btn p-3 rounded-xl flex flex-col items-center gap-2 transition hover:bg-emerald-100">
+                                <div class="w-8 h-8 rounded-full bg-[#556b2f]"></div>
+                                <span class="font-serif text-sm">Royal Palm</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Preview -->
+                <div class="lg:col-span-2">
+                    <div class="sticky top-36 space-y-4">
+                        <div class="glass rounded-2xl p-6">
+                            <h3 class="font-serif text-2xl mb-4 text-center text-gray-800">Your Bouquet</h3>
+                            <div class="bg-gradient-to-b from-rose-50/50 to-purple-50/50 rounded-xl p-4 mb-4 relative group">
+                                <canvas id="builder-bouquet" width="400" height="500" class="w-full h-auto"></canvas>
+                                <!-- Zoom Controls -->
+                                <div class="absolute bottom-6 right-6 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition duration-300">
+                                    <button onclick="changeZoom(0.1)" class="bg-white/80 p-2 rounded-full shadow-md hover:bg-white text-gray-700 font-bold text-lg" title="Zoom In">+</button>
+                                    <button onclick="changeZoom(-0.1)" class="bg-white/80 p-2 rounded-full shadow-md hover:bg-white text-gray-700 font-bold text-lg" title="Zoom Out">−</button>
+                                    <button onclick="state.zoom=1; updateFlowerDisplay();" class="bg-white/80 p-2 rounded-full shadow-md hover:bg-white text-xs font-serif" title="Reset">⟳</button>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Stems:</span>
+                                    <span id="total-stems" class="font-bold text-rose-600 text-lg">0</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Estimated Value:</span>
+                                    <span id="total-price" class="font-bold text-rose-600 text-lg">$0</span>
+                                </div>
+                            </div>
+                            <button onclick="goToStep(2)" class="w-full mt-6 bg-rose-400 text-white py-3 rounded-full font-semibold hover:bg-rose-500 hover:shadow-lg transition">
+                                Continue to Love Letter →
+                            </button>
+                        </div>
+
+                        <!-- Selected List -->
+                        <div class="glass rounded-2xl p-4 max-h-48 overflow-y-auto">
+                            <h4 class="font-medium mb-3 text-sm text-gray-600 uppercase tracking-wide">Selected Flowers:</h4>
+                            <div id="selected-list" class="space-y-2 text-sm">
+                                <p class="text-gray-400 italic text-center py-4">No flowers selected yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LETTER PAGE -->
+    <section id="letter" class="section min-h-screen pt-36 pb-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass rounded-2xl p-8 mb-8">
+                <h2 class="font-serif text-3xl mb-2 text-gray-800">Pour Your Heart Out</h2>
+                <p class="text-gray-600">Write a letter that will be sealed with your bouquet</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 space-y-6">
+                    <!-- Template -->
+                    <div class="glass rounded-2xl p-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Start with a template:</label>
+                        <select id="letter-template" onchange="loadTemplate()" 
+                                class="w-full px-4 py-2 rounded-lg border border-rose-200 focus:border-rose-400 focus:outline-none bg-white">
+                            <option value="">Blank Page</option>
+                            <option value="first-date">Remember Our First Date...</option>
+                            <option value="anniversary">Happy Anniversary, My Love</option>
+                            <option value="miss-you">Thinking of You</option>
+                            <option value="proposal">Will You Marry Me?</option>
+                        </select>
+                    </div>
+
+                    <!-- Font -->
+                    <div class="glass rounded-2xl p-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Font Style:</label>
+                        <div class="flex gap-3">
+                            <button onclick="setFont('serif')" class="flex-1 py-2 px-4 rounded-lg border border-rose-200 hover:bg-rose-50 transition font-serif">Classic</button>
+                            <button onclick="setFont('cursive')" class="flex-1 py-2 px-4 rounded-lg border border-rose-200 hover:bg-rose-50 transition font-script text-lg">Romantic</button>
+                            <button onclick="setFont('sans')" class="flex-1 py-2 px-4 rounded-lg border border-rose-200 hover:bg-rose-50 transition font-sans">Modern</button>
+                        </div>
+                    </div>
+
+                    <!-- Editor -->
+                    <div class="letter-paper rounded-2xl p-8 min-h-[500px] relative">
+                        <div class="absolute top-2 right-4 text-rose-300 text-xs font-medium">
+                            <span id="word-count">0</span>/500 words
+                        </div>
+                        <textarea 
+                            id="love-letter" 
+                            class="w-full h-full min-h-[450px] bg-transparent border-none resize-none focus:outline-none text-lg leading-relaxed text-gray-700"
+                            placeholder="My dearest...
+
+Every moment with you feels like a dream I never want to wake up from..."
+                            oninput="updateWordCount()"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- Side Panel -->
+                <div class="space-y-4">
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="font-serif text-lg mb-4 text-gray-800">Add a Photo</h3>
+                        <div class="border-2 border-dashed border-rose-300 rounded-xl p-6 text-center hover:bg-rose-50/50 transition cursor-pointer" 
+                             onclick="document.getElementById('photo-upload').click()">
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                            <div class="text-4xl mb-2">📷</div>
+                            <p class="text-sm text-gray-600">Click to upload</p>
+                            <p class="text-xs text-gray-400 mt-1">Appears as a polaroid</p>
+                        </div>
+                        <div id="photo-preview" class="mt-4 hidden">
+                            <div class="polaroid">
+                                <img id="uploaded-photo" class="w-full h-32 object-cover rounded" alt="Memory">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="goToStep(3)" class="w-full bg-rose-400 text-white py-3 rounded-full font-semibold hover:bg-rose-500 hover:shadow-lg transition">
+                        Preview Your Creation →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREVIEW PAGE -->
+    <section id="preview" class="section min-h-screen pt-36 pb-12 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div id="preview-title" class="text-center mb-10">
+                <h2 class="font-serif text-4xl mb-2 text-gray-800">Your Masterpiece</h2>
+                <p class="text-gray-600">A digital painting made with love</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <!-- Bouquet Display -->
+                <div class="glass rounded-3xl p-8 flex justify-center items-center bg-gradient-to-b from-rose-50/30 to-purple-50/30">
+                    <canvas id="preview-bouquet" width="450" height="550" class="max-w-full h-auto"></canvas>
+                </div>
+
+                <!-- Details -->
+                <div class="space-y-6">
+                    <div class="glass rounded-2xl p-8">
+                        <div class="text-center mb-6 border-b border-rose-200 pb-4">
+                            <h3 class="font-script text-3xl text-rose-600 mb-1">To: <span id="preview-recipient">My Love</span></h3>
+                            <p class="text-gray-500 font-serif">From: <span id="preview-sender">Secret Admirer</span></p>
+                        </div>
+
+                        <div id="preview-contents-list" class="mb-6">
+                            <h4 class="font-serif text-lg mb-3 text-gray-800">💐 Bouquet Contents:</h4>
+                            <ul id="preview-flowers" class="space-y-2 text-sm text-gray-600 max-h-40 overflow-y-auto">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-rose-50 rounded-xl p-4 mb-6">
+                            <h4 class="font-serif text-lg mb-2 text-gray-800">💌 Love Letter:</h4>
+                            <p id="preview-letter-text" class="text-sm text-gray-700 italic line-clamp-3 font-serif">
+                                Your letter will be sealed with wax...
+                            </p>
+                            <button id="btn-read-full" onclick="readFullLetter()" class="text-rose-500 text-sm mt-2 hover:underline font-medium">Read Full Letter</button>
+                        </div>
+
+                        <button id="btn-generate-link" onclick="goToStep(4)" class="w-full bg-rose-400 text-white py-4 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl hover:bg-rose-500 transform hover:scale-105 transition">
+                            Generate Shareable Link ✨
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHARE PAGE -->
+    <section id="share" class="section min-h-screen pt-36 pb-12 px-4">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="glass rounded-3xl p-12">
+                <div class="w-20 h-20 mx-auto bg-rose-100 rounded-full flex items-center justify-center text-4xl mb-6">🎉</div>
+                <h2 class="font-serif text-4xl mb-4 text-gray-800">Your Bouquet is Ready!</h2>
+                <p class="text-gray-600 mb-8">Share this hand-painted masterpiece with your special someone</p>
+
+                <!-- Link -->
+                <div class="bg-white rounded-xl p-6 mb-6 shadow-inner">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Your Unique Link:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="share-link" readonly 
+                               class="flex-1 px-4 py-3 bg-gray-50 rounded-lg text-sm select-all font-mono">
+                        <button onclick="copyLink()" class="bg-rose-400 text-white px-6 py-3 rounded-lg hover:bg-rose-500 transition font-medium">Copy</button>
+                    </div>
+                </div>
+
+                <!-- QR -->
+                <div class="mb-8">
+                    <p class="text-sm text-gray-600 mb-4">Scan to open on mobile:</p>
+                    <canvas id="qrcode" class="mx-auto rounded-xl shadow-lg"></canvas>
+                </div>
+
+                <!-- Share Buttons -->
+                <div class="flex justify-center gap-3 mb-8 flex-wrap">
+                    <button onclick="shareVia('whatsapp')" class="bg-green-500 text-white px-6 py-3 rounded-full hover:bg-green-600 transition">WhatsApp</button>
+                    <button onclick="shareVia('email')" class="bg-blue-500 text-white px-6 py-3 rounded-full hover:bg-blue-600 transition">Email</button>
+                    <button onclick="shareVia('sms')" class="bg-purple-500 text-white px-6 py-3 rounded-full hover:bg-purple-600 transition">SMS</button>
+                </div>
+
+                <button onclick="showSection('landing')" class="mt-6 text-gray-400 hover:text-gray-600 text-sm">
+                    ← Create Another Bouquet
+                </button>
+            </div>
+        </div>
+    </section> 
+
+    <!-- Letter Modal -->
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto p-8 relative shadow-2xl">
+            <button onclick="closeLetterModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto bg-rose-100 rounded-full flex items-center justify-center text-2xl mb-4">💌</div>
+                <h3 class="font-script text-3xl text-rose-600">A Love Letter</h3>
+            </div>
+            <div id="full-letter-content" class="prose prose-rose max-w-none font-serif text-lg leading-relaxed whitespace-pre-wrap text-gray-700"></div>
+            <div class="mt-8 text-center">
+                <span class="text-4xl">💕</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helper to darken/lighten hex color
+        function adjustColor(color, amount) {
+            return '#' + color.replace(/^#/, '').replace(/../g, color => ('0'+Math.min(255, Math.max(0, parseInt(color, 16) + amount)).toString(16)).substr(-2));
+        }
+
+        // Deterministic Random Generator
+        function mulberry32(a) {
+            return function() {
+                var t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            }
+        }
+
+        // ==================== STATE ====================
+        const state = {
+            currentStep: 1,
+            recipient: '',
+            sender: '',
+            selectedFlowers: {},
+            letter: '',
+            letterFont: 'serif',
+            photo: null,
+            bouquetId: null,
+            wrapper: 'banana',
+            zoom: 1,
+            seed: Math.floor(Math.random() * 1000000)
+        };
+
+        const flowerTypes = [
+            { id: 'rose-red', name: 'Red Rose', symbol: 'Eternal Love', price: 3, color: '#c41e3a', type: 'rose' },
+            { id: 'rose-pink', name: 'Pink Rose', symbol: 'Grace & Sweetness', price: 3, color: '#ff69b4', type: 'rose' },
+            { id: 'rose-white', name: 'White Rose', symbol: 'Purity', price: 3, color: '#f8f8ff', type: 'rose' },
+            { id: 'tulip-pink', name: 'Pink Tulip', symbol: 'Caring', price: 2.5, color: '#ffb6c1', type: 'tulip' },
+            { id: 'tulip-red', name: 'Red Tulip', symbol: 'Perfect Love', price: 2.5, color: '#dc143c', type: 'tulip' },
+            { id: 'lily-white', name: 'White Lily', symbol: 'Devotion', price: 4, color: '#fff0f5', type: 'lily' },
+            { id: 'sunflower', name: 'Sunflower', symbol: 'Adoration', price: 3.5, color: '#ffd700', type: 'sunflower' },
+            { id: 'orchid', name: 'Orchid', symbol: 'Beauty', price: 5, color: '#da70d6', type: 'orchid' },
+            { id: 'daisy', name: 'Daisy', symbol: 'Innocence', price: 2, color: '#fffacd', type: 'daisy' },
+            { id: 'lavender', name: 'Lavender', symbol: 'Serenity', price: 2.5, color: '#e6e6fa', type: 'lavender' },
+            { id: 'peony', name: 'Peony', symbol: 'Romance', price: 4.5, color: '#ffc0cb', type: 'peony' },
+            { id: 'carnation-pink', name: 'Carnation', symbol: 'Affection', price: 2, color: '#ffb6c1', type: 'carnation' },
+            { id: 'hydrangea-blue', name: 'Blue Hydrangea', symbol: 'Heartfelt Emotion', price: 5.5, color: '#6495ed', type: 'hydrangea' },
+            { id: 'poppy-red', name: 'Red Poppy', symbol: 'Consolation', price: 2.8, color: '#ff4500', type: 'poppy' },
+            { id: 'jasmine-white', name: 'White Jasmine', symbol: 'Sensuality', price: 3.2, color: '#ffffff', type: 'jasmine' },
+            { id: 'protea', name: 'King Protea', symbol: 'Courage', price: 7.0, color: '#ffb6c1', type: 'protea' },
+            { id: 'babys-breath', name: "Baby's Breath", symbol: 'Everlasting Love', price: 1.5, color: '#ffffff', type: 'babys_breath' },
+            { id: 'eucalyptus', name: 'Silver Eucalyptus', symbol: 'Protection', price: 1.2, color: '#aabca6', type: 'eucalyptus' },
+            { id: 'fern', name: 'Emerald Fern', symbol: 'Sincerity', price: 1.0, color: '#32612d', type: 'fern' },
+            { id: 'dusty-miller', name: 'Dusty Miller', symbol: 'Happiness', price: 1.5, color: '#c2d1d1', type: 'dusty_miller' }
+        ];
+
+        const letterTemplates = {
+            'first-date': "My dearest,\n\nDo you remember our first date? The way the light hit your face, the sound of your laughter, the way time seemed to stop when you looked into my eyes...\n\nEvery day since then has been a gift. You've brought colors into my world that I never knew existed.\n\nForever yours,",
+            'anniversary': "Happy Anniversary, my love!\n\nAnother year has passed, yet my heart still skips a beat every time I see you. Through every challenge and every joy, you've been my constant, my anchor, my home.\n\nHere's to us, to our past, and to all the beautiful years ahead.\n\nWith all my love,",
+            'miss-you': "My love,\n\nThe distance between us feels unbearable today. I find myself reaching for you in the middle of the night, longing for your touch, your voice, your presence.\n\nBut then I remember - love knows no distance. It lives in every heartbeat, every whispered prayer, every star that connects our skies.\n\nUntil I hold you again,",
+            'proposal': "My beloved,\n\nFrom the moment I met you, I knew my life would never be the same. You've shown me what it means to truly love and be loved.\n\nI want to spend every sunrise waking up next to you, every adventure exploring the world with you, every quiet moment simply being with you.\n\nWill you marry me?"
+        };
+
+        // ==================== HAND-PAINTED FLOWER RENDERER ====================
+        function drawPaintedFlower(ctx, type, x, y, scale = 1, rotation = 0, color = null) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.scale(scale, scale);
+
+            switch(type) {
+                case 'rose':
+                    drawRose(ctx, color);
+                    break;
+                case 'tulip':
+                    drawTulip(ctx, color);
+                    break;
+                case 'lily':
+                    drawLily(ctx, color);
+                    break;
+                case 'sunflower':
+                    drawSunflower(ctx, color);
+                    break;
+                case 'orchid':
+                    drawOrchid(ctx, color);
+                    break;
+                case 'daisy':
+                    drawDaisy(ctx, color);
+                    break;
+                case 'lavender':
+                    drawLavender(ctx, color);
+                    break;
+                case 'peony':
+                    drawPeony(ctx, color);
+                    break;
+                case 'carnation':
+                    drawCarnation(ctx, color);
+                    break;
+                case 'hydrangea':
+                    drawHydrangea(ctx, color);
+                    break;
+                case 'poppy':
+                    drawPoppy(ctx, color);
+                    break;
+                case 'jasmine':
+                    drawJasmine(ctx, color);
+                    break;
+                case 'protea':
+                    drawProtea(ctx, color);
+                    break;
+                case 'babys_breath':
+                    drawBabysBreath(ctx);
+                    break;
+                case 'eucalyptus':
+                    drawEucalyptus(ctx, color);
+                    break;
+                case 'fern':
+                    drawFern(ctx, color);
+                    break;
+                case 'dusty_miller':
+                    drawDustyMiller(ctx, color);
+                    break;
+            }
+            ctx.restore();
+        }
+
+        function drawRose(ctx, color) {
+            const baseColor = color || '#c41e3a';
+            // Palette generation for depth
+            const darkest = adjustColor(baseColor, -80);
+            const darker = adjustColor(baseColor, -40);
+            const base = baseColor;
+            const lighter = adjustColor(baseColor, 30);
+            const highlight = adjustColor(baseColor, 50);
+
+            // Stem (thicker and slightly curved)
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(5, 40, 0, 95);
+            ctx.stroke();
+
+            // Leaves (Darker, glossier)
+            drawDetailedLeaf(ctx, -12, 55, -0.6);
+            drawDetailedLeaf(ctx, 12, 70, 0.6);
+
+            // === ROSE HEAD ===
+            // We draw from outside in for some parts, but standard painter's algo is back-to-front.
+            // For a rose, usually drawing outside petals first (if they are behind) works, 
+            // but the center is "on top" of the back petals and "inside" the front petals.
+            // Strategy: Draw petals in a spiral from outer-back to inner, then outer-front?
+            // Simpler Strategy: Draw concentric rings from outside-in (background) then inside-out (foreground)?
+            // New Strategy: Painter's Algorithm with Spiral. 
+            // We draw the "back" petals first, then the "center/bud", then the "front" petals?
+            // Actually, a simple spiral loop from outside->in often looks like a cabbage.
+            // Let's draw layers: 
+            // 1. Outer Back Petals
+            // 2. Inner Back Petals
+            // 3. The Bud (Center)
+            // 4. Inner Front Petals
+            // 5. Outer Front Petals
+            
+            ctx.save();
+            ctx.translate(0, -10); // Move head up
+            
+            // 1. OUTER BACK PETALS (Darker, wide)
+            const outerCount = 7;
+            for(let i=0; i<outerCount; i++) {
+                const angle = (i / outerCount) * Math.PI * 2;
+                // Only draw if in the back half (approx)
+                if (Math.sin(angle) < 0.2) {
+                   drawPetal(ctx, angle, 35, 30, darker, darkest);
+                }
+            }
+
+            // 2. INNER BACK LAYER
+            const midCount = 6;
+            for(let i=0; i<midCount; i++) {
+                const angle = (i / midCount) * Math.PI * 2 + 0.5;
+                if (Math.sin(angle) < 0.2) {
+                    drawPetal(ctx, angle, 25, 25, base, darker);
+                }
+            }
+
+            // 3. THE BUD (Center Mass)
+            // Draw a tight gradient circle for the core
+            const budGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
+            budGrad.addColorStop(0, lighter);
+            budGrad.addColorStop(0.6, base);
+            budGrad.addColorStop(1, darker);
+            
+            ctx.fillStyle = budGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, 18, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Draw the swirl inside the bud
+            ctx.strokeStyle = darker;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for(let a=0; a<12; a+=0.2) {
+                const r = a * 1.2;
+                ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+            }
+            ctx.stroke();
+
+            // 4. FOREGROUND PETALS (The ones cupping the bud)
+            // Draw these with high detail and highlights
+            
+            // Inner Front
+            for(let i=0; i<midCount; i++) {
+                const angle = (i / midCount) * Math.PI * 2 + 0.5;
+                if (Math.sin(angle) >= 0.2) {
+                     drawPetal(ctx, angle, 24, 25, lighter, base, true);
+                }
+            }
+            
+            // Outer Front
+            for(let i=0; i<outerCount; i++) {
+                const angle = (i / outerCount) * Math.PI * 2;
+                if (Math.sin(angle) >= 0.2) {
+                   drawPetal(ctx, angle, 34, 32, lighter, base, true);
+                }
+            }
+            
+            ctx.restore();
+        }
+
+        function drawPetal(ctx, angle, radius, size, mainColor, shadowColor, isFront=false) {
+            ctx.save();
+            ctx.rotate(angle);
+            ctx.translate(0, radius); // Move out to ring position
+            
+            // Petals point INWARDS, so we rotate 180 relative to the ring center usually,
+            // or we draw them pointing down? 
+            // Let's rotate so (0,0) is base and drawing upwards points TO center of flower
+            ctx.rotate(Math.PI); 
+            
+            // Gradient for volume
+            const pGrad = ctx.createLinearGradient(0, 0, 0, size);
+            pGrad.addColorStop(0, shadowColor);
+            pGrad.addColorStop(1, mainColor);
+            ctx.fillStyle = pGrad;
+            
+            // Shadow for separation
+            ctx.shadowColor = "rgba(0,0,0,0.3)";
+            ctx.shadowBlur = 4;
+            
+            ctx.beginPath();
+            // Rose petal shape: wide rounded top, narrow base
+            ctx.moveTo(0, 0); // Base
+            ctx.bezierCurveTo(size, size*0.2, size, size*0.8, 0, size); // Right side
+            ctx.bezierCurveTo(-size, size*0.8, -size, size*0.2, 0, 0); // Left side
+            ctx.fill();
+            
+            // Highlight/Curl on the tip (only for front petals)
+            if (isFront) {
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                ctx.beginPath();
+                ctx.ellipse(0, size*0.9, size*0.3, size*0.1, 0, 0, Math.PI*2);
+                ctx.fill();
+                
+                // Delicate edge
+                ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+            
+            ctx.restore();
+        }
+
+        function drawTulip(ctx, color) {
+            const baseColor = color || '#ff69b4';
+            const darkColor = adjustColor(baseColor, -40);
+            const lightColor = adjustColor(baseColor, 40);
+
+            // Stem
+            ctx.strokeStyle = '#556b2f';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(5, 50, 0, 90);
+            ctx.stroke();
+
+            // Broad, curving leaves
+            drawDetailedLeaf(ctx, -5, 60, -0.3, 8, 30);
+            
+            // Bulbous Head
+            // Back petals
+            ctx.fillStyle = darkColor;
+            ctx.beginPath();
+            ctx.ellipse(0, -10, 20, 30, 0, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Front Petal Left
+            const grad = ctx.createLinearGradient(-15, 0, 0, -40);
+            grad.addColorStop(0, baseColor);
+            grad.addColorStop(1, lightColor);
+            ctx.fillStyle = grad;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 20); // Base
+            ctx.quadraticCurveTo(-25, 0, -15, -45); 
+            ctx.quadraticCurveTo(-5, -55, 0, -40);
+            ctx.fill();
+            
+            // Front Petal Right
+            ctx.beginPath();
+            ctx.moveTo(0, 20); 
+            ctx.quadraticCurveTo(25, 0, 15, -45); 
+            ctx.quadraticCurveTo(5, -55, 0, -40);
+            ctx.fill();
+            
+            // Front Petal Center
+            ctx.fillStyle = adjustColor(baseColor, 20);
+            ctx.beginPath();
+            ctx.ellipse(0, -25, 12, 28, 0, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Highlight
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            ctx.beginPath();
+            ctx.ellipse(-5, -25, 4, 15, -0.2, 0, Math.PI*2);
+            ctx.fill();
+        }
+
+        function drawLily(ctx, color) {
+            const baseColor = color || '#ffffff';
+            const isWhite = baseColor.toLowerCase() === '#ffffff' || baseColor.toLowerCase() === '#f8f8ff';
+            
+            // Stem
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, 85);
+            ctx.stroke();
+
+            // Thin leaves
+            drawDetailedLeaf(ctx, -2, 50, -0.4, 4, 25);
+            drawDetailedLeaf(ctx, 2, 65, 0.4, 4, 25);
+
+            // Petals (Star shape)
+            const petalCount = 6;
+            for (let i = 0; i < petalCount; i++) {
+                ctx.save();
+                ctx.rotate((i * Math.PI * 2) / 6);
+                
+                // Gradient
+                const pGrad = ctx.createLinearGradient(0, 0, 0, -60);
+                pGrad.addColorStop(0, '#ccffcc'); // Green center
+                pGrad.addColorStop(0.3, baseColor);
+                pGrad.addColorStop(1, baseColor);
+                ctx.fillStyle = pGrad;
+                
+                ctx.shadowColor = "rgba(0,0,0,0.1)";
+                ctx.shadowBlur = 2;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-15, -30, 0, -65); // Pointy tip
+                ctx.quadraticCurveTo(15, -30, 0, 0);
+                ctx.fill();
+                
+                // Midline
+                ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                
+                // Speckles for white/pink lilies
+                if (isWhite || baseColor === '#ffc0cb') {
+                    ctx.fillStyle = '#8b0000';
+                    for(let k=0; k<8; k++) {
+                        ctx.beginPath();
+                        ctx.arc((Math.random()-0.5)*10, -10 - Math.random()*25, 0.8, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+                
+                ctx.restore();
+            }
+
+            // Stamens
+            ctx.strokeStyle = '#f0e68c';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 6; i++) {
+                ctx.save();
+                ctx.rotate((i * Math.PI)/3 + 0.3);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(5, -20, 10, -35); // Curved out
+                ctx.stroke();
+                
+                // Anther
+                ctx.fillStyle = '#a0522d';
+                ctx.beginPath();
+                ctx.ellipse(10, -35, 2.5, 5, 0.5, 0, Math.PI*2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawSunflower(ctx, color) {
+            const petalColor = color || '#ffcc00';
+            const innerColor = adjustColor(petalColor, -30);
+            
+            // Large Stem
+            ctx.strokeStyle = '#3a4d13';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, 100);
+            ctx.stroke();
+            
+            // Big Leaves
+            drawDetailedLeaf(ctx, -10, 60, -0.7, 15, 30);
+            
+            // Petals - 2 Layers
+            const layers = 2;
+            const count = 20;
+            
+            for(let l=0; l<layers; l++) {
+                 ctx.fillStyle = l === 0 ? innerColor : petalColor;
+                 const len = l === 0 ? 38 : 34;
+                 
+                 for(let i=0; i<count; i++) {
+                     ctx.save();
+                     ctx.rotate((i/count)*Math.PI*2 + (l === 0 ? 0 : Math.PI/count));
+                     
+                     ctx.beginPath();
+                     ctx.moveTo(0,0);
+                     ctx.quadraticCurveTo(-5, -len/2, 0, -len);
+                     ctx.quadraticCurveTo(5, -len/2, 0, 0);
+                     ctx.fill();
+                     
+                     // Texture
+                     ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                     ctx.stroke();
+                     
+                     ctx.restore();
+                 }
+            }
+            
+            // Center Disk
+            const grad = ctx.createRadialGradient(0,0,0, 0,0,18);
+            grad.addColorStop(0, '#3e2723');
+            grad.addColorStop(1, '#1a0000');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(0, 0, 18, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Seed Texture
+            ctx.fillStyle = '#5d4037';
+            for(let i=1; i<50; i++) {
+                 const a = i * 2.4;
+                 const r = 3 + Math.sqrt(i) * 2;
+                 ctx.beginPath();
+                 ctx.arc(Math.cos(a)*r, Math.sin(a)*r, 1.2, 0, Math.PI*2);
+                 ctx.fill();
+            }
+        }
+
+        function drawOrchid(ctx, color) {
+            const baseColor = color || '#da70d6';
+            const darkColor = adjustColor(baseColor, -50);
+            const lipColor = adjustColor(baseColor, -80);
+            
+            // Stem
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(5, 50, 0, 90);
+            ctx.stroke();
+            
+            // Sepals (Back Triangle)
+            ctx.fillStyle = baseColor;
+            for(let i=0; i<3; i++) {
+                ctx.save();
+                // 1 top, 2 bottom sides
+                const angles = [-Math.PI/2, Math.PI/6 + Math.PI/2, -Math.PI/6 - Math.PI/2]; // -90, 120, 240? No.
+                // -90 (top), 150 (bottom right), 30 (bottom left)?
+                // Let's stick to simple distribution
+                const currentAngle = [ -Math.PI/2, Math.PI/3 + Math.PI/2, -Math.PI/3 - Math.PI/2 ][i];
+                
+                ctx.rotate(currentAngle);
+                ctx.beginPath();
+                ctx.ellipse(0, 25, 8, 22, 0, 0, Math.PI*2); 
+                ctx.fill();
+                ctx.restore();
+            }
+            
+            // Petals (Lateral Wings)
+            ctx.fillStyle = adjustColor(baseColor, 20); // Lighter wings
+            [-1, 1].forEach(dir => {
+                ctx.save();
+                ctx.rotate(dir * Math.PI/2.5);
+                ctx.beginPath();
+                ctx.ellipse(0, 20, 12, 18, 0, 0, Math.PI*2); // Rounder
+                ctx.fill();
+                ctx.restore();
+            });
+            
+            // Lip (Labellum) - complex shape at bottom
+            ctx.save();
+            ctx.translate(0, 5);
+            ctx.fillStyle = lipColor;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-15, 10, -10, 30, 0, 35);
+            ctx.bezierCurveTo(10, 30, 15, 10, 0, 0);
+            ctx.fill();
+            
+            // Pattern on lip
+            ctx.fillStyle = '#ffdf00'; // Yellow throat
+            ctx.beginPath();
+            ctx.arc(0, 10, 5, 0, Math.PI*2);
+            ctx.fill();
+            
+            ctx.fillStyle = '#4b0082'; // Dots
+            ctx.beginPath(); 
+            ctx.arc(-3, 15, 1, 0, Math.PI*2);
+            ctx.arc(3, 15, 1, 0, Math.PI*2);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+
+        function drawDaisy(ctx, color) {
+            const petalColor = color || '#ffffff';
+            
+            // Stem
+            ctx.strokeStyle = '#4a7023';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, 75);
+            ctx.stroke();
+            
+            drawDetailedLeaf(ctx, -3, 50, -0.4, 4, 15);
+            
+            // Petals
+            const count = 24;
+            ctx.fillStyle = petalColor;
+            const shadow = adjustColor(petalColor, -20);
+            
+            for(let i=0; i<count; i++) {
+                ctx.save();
+                const angle = (i/count)*Math.PI*2;
+                ctx.rotate(angle);
+                
+                // Shadow layer slightly behind
+                ctx.fillStyle = shadow;
+                ctx.beginPath();
+                ctx.ellipse(0, -16, 2.5, 14, 0, 0, Math.PI*2);
+                ctx.fill();
+                
+                // Main petal
+                ctx.fillStyle = petalColor;
+                ctx.beginPath();
+                ctx.ellipse(0, -18, 3, 14, 0, 0, Math.PI*2);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+            
+            // Center
+            const grad = ctx.createRadialGradient(0,0,2, 0,0,10);
+            grad.addColorStop(0, '#ffd700'); // Gold
+            grad.addColorStop(1, '#b8860b'); // Dark Goldenrod
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(0, 0, 9, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Dimple
+            ctx.fillStyle = 'rgba(255,255,255,0.3)';
+            ctx.beginPath();
+            ctx.arc(-3, -3, 2, 0, Math.PI*2);
+            ctx.fill();
+        }
+
+        function drawLavender(ctx, color) {
+            const baseColor = color || '#9370db'; // Med purple
+            const darkColor = adjustColor(baseColor, -40);
+            const lightColor = adjustColor(baseColor, 40);
+            
+            // Stem
+            ctx.strokeStyle = '#556b2f';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, 90);
+            ctx.stroke();
+            
+            // Clusters
+            // Draw visible stalk segment
+            // No, lavendar flowers cover the top.
+            
+            // Draw florets in whorls
+            for(let y = -45; y < 15; y += 7) {
+                // Determine width of this whorl (tapers at top)
+                const w = 15 - ((-45 - y) * 0.1); 
+                
+                // Draw floret buds
+                for(let i=0; i<8; i++) {
+                     ctx.save();
+                     const angle = Math.random() * Math.PI * 2;
+                     const rad = Math.random() * 6;
+                     const x = Math.cos(angle) * rad;
+                     const displayY = y + Math.sin(angle) * 2;
+                     
+                     ctx.translate(x, displayY);
+                     ctx.rotate(angle); // Point out
+                     
+                     ctx.fillStyle = Math.random() > 0.5 ? baseColor : (Math.random() > 0.5 ? darkColor : lightColor);
+                     
+                     ctx.beginPath();
+                     ctx.ellipse(0, 0, 2.5, 4, 0, 0, Math.PI*2);
+                     ctx.fill();
+                     
+                     ctx.restore();
+                }
+            }
+        }
+
+        function drawPeony(ctx, color) {
+            const baseColor = color || '#ffc0cb';
+            const darkColor = adjustColor(baseColor, -30);
+            const lightColor = adjustColor(baseColor, 30);
+            
+            // Stem
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(0, 85);
+            ctx.stroke();
+            
+            drawDetailedLeaf(ctx, -10, 60, -0.6, 9, 20);
+            
+            // Layers of ruffled petals
+            const layers = 6;
+            for(let l=0; l<layers; l++) {
+                // Color gets darker inside
+                const currentBase = l < 2 ? lightColor : (l < 4 ? baseColor : darkColor);
+                ctx.fillStyle = currentBase;
+                
+                const count = 7 + l; 
+                const radius = 35 - l*5;
+                
+                for(let i=0; i<count; i++) {
+                    ctx.save();
+                    ctx.rotate((i/count)*Math.PI*2 + l); // Offset layers
+                    
+                    ctx.shadowColor = "rgba(0,0,0,0.1)";
+                    ctx.shadowBlur = 3;
+                    
+                    ctx.beginPath();
+                    // Irregular ruffled shape
+                    ctx.moveTo(0, -radius);
+                    ctx.bezierCurveTo(10, -radius-10, 20, -radius+5, 10, -radius+15);
+                    ctx.bezierCurveTo(0, -5, -10, -radius+15, -20, -radius+5);
+                    ctx.bezierCurveTo(-10, -radius-10, 0, -radius, 0, -radius);
+                    ctx.fill();
+                    
+                    // Detail line
+                    ctx.strokeStyle = adjustColor(currentBase, -20);
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                    
+                    ctx.restore();
+                }
+            }
+            
+            // Center
+            ctx.fillStyle = '#ffcc00';
+            ctx.beginPath();
+            ctx.arc(0, 0, 3, 0, Math.PI*2);
+            ctx.fill();
+        }
+
+        function drawCarnation(ctx, color) {
+            const baseColor = color || '#ffb6c1';
+            const edgeColor = adjustColor(baseColor, 30);
+            const shadowColor = adjustColor(baseColor, -30);
+            
+            // Stem
+            ctx.strokeStyle = '#4a7c43';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(0, 75);
+            ctx.stroke();
+            
+            drawDetailedLeaf(ctx, 4, 50, 0.4, 3, 15);
+            
+            // Tight serrated petals
+            const layers = 5;
+            for(let l=0; l<layers; l++) {
+                ctx.fillStyle = l%2==0 ? baseColor : adjustColor(baseColor, -10);
+                const count = 12;
+                const radius = 25 - l*4;
+                
+                for(let i=0; i<count; i++) {
+                    ctx.save();
+                    ctx.rotate((i/count)*Math.PI*2 + l*0.5);
+                    
+                    ctx.beginPath();
+                    // Fan shape with serrated top
+                    ctx.moveTo(0, 0);
+                    const spread = 15 - l; // narrower inside
+                    const h = radius;
+                    
+                    // Left edge
+                    ctx.lineTo(-spread/2, -h + 5);
+                    
+                    // Serrated top
+                    for(let k=0; k<=4; k++) {
+                        const x = -spread/2 + (spread/4)*k;
+                        const y = k%2==0 ? -h : -h+3;
+                        ctx.lineTo(x, y);
+                    }
+                    
+                    // Right edge
+                    ctx.lineTo(spread/2, -h+5);
+                    ctx.lineTo(0, 0);
+                    ctx.fill();
+                    
+                    // Contrast edge
+                    ctx.strokeStyle = edgeColor;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                    
+                    ctx.restore();
+                }
+            }
+        }
+        
+        function drawHydrangea(ctx, color) {
+            const baseColor = color || '#6495ed';
+            const lighter = adjustColor(baseColor, 30);
+            const darker = adjustColor(baseColor, -30);
+            
+            // Stem
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(0, 80);
+            ctx.stroke();
+
+            // Large cluster mass
+            for(let i=0; i<45; i++) {
+                ctx.save();
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.sqrt(Math.random()) * 35;
+                const x = Math.cos(angle) * dist;
+                const y = Math.sin(angle) * dist - 15;
+                
+                ctx.translate(x, y);
+                ctx.rotate(Math.random() * Math.PI);
+                
+                const floretColor = [baseColor, lighter, darker][Math.floor(Math.random()*3)];
+                ctx.fillStyle = floretColor;
+                
+                // 4 petals for hydrangea floret
+                for(let p=0; p<4; p++) {
+                    ctx.save();
+                    ctx.rotate(p * Math.PI/2);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 4, 3, 5, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                
+                // Smal eye
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(0, 0, 0.8, 0, Math.PI*2);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+        }
+
+        function drawPoppy(ctx, color) {
+            const baseColor = color || '#ff4500';
+            const darker = adjustColor(baseColor, -40);
+            const highlight = adjustColor(baseColor, 40);
+            
+            // Stem
+            ctx.strokeStyle = '#4a7c43';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.quadraticCurveTo(5, 40, 0, 90);
+            ctx.stroke();
+
+            // 4 large petals
+            for(let i=0; i<4; i++) {
+                ctx.save();
+                ctx.rotate(i * Math.PI/2 + 0.3);
+                
+                const pGrad = ctx.createLinearGradient(0, 0, 0, -40);
+                pGrad.addColorStop(0, darker);
+                pGrad.addColorStop(0.5, baseColor);
+                pGrad.addColorStop(1, highlight);
+                ctx.fillStyle = pGrad;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                // Crinkly poppy shape
+                ctx.bezierCurveTo(-25, -20, -20, -50, 0, -45);
+                ctx.bezierCurveTo(20, -50, 25, -20, 0, 0);
+                ctx.fill();
+                
+                // Subtle veins
+                ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                ctx.stroke();
+                
+                ctx.restore();
+            }
+            
+            // Dark center
+            ctx.fillStyle = '#1a0000';
+            ctx.beginPath();
+            ctx.arc(0, 0, 8, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Anthers
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 0.5;
+            for(let a=0; a<12; a++) {
+                ctx.rotate(Math.PI/6);
+                ctx.beginPath();
+                ctx.moveTo(4, 0);
+                ctx.lineTo(9, 0);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(10, 0, 0.5, 0, Math.PI*2);
+                ctx.fill();
+            }
+        }
+
+        function drawJasmine(ctx, color) {
+            const baseColor = color || '#ffffff';
+            
+            // Thin winding stem
+            ctx.strokeStyle = '#4a7c43';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.quadraticCurveTo(-10, 30, 0, 80);
+            ctx.stroke();
+
+            // Multiple small star flowers
+            for(let f=0; f<5; f++) {
+                ctx.save();
+                const yOff = -10 - f*12;
+                const xOff = (f%2===0 ? 10 : -10);
+                ctx.translate(xOff, yOff);
+                
+                // Little stem to flower
+                ctx.beginPath();
+                ctx.moveTo(-xOff, 5);
+                ctx.lineTo(0, 0);
+                ctx.stroke();
+                
+                ctx.rotate(f);
+                ctx.fillStyle = baseColor;
+                for(let p=0; p<5; p++) {
+                    ctx.save();
+                    ctx.rotate(p * (Math.PI*2/5));
+                    ctx.beginPath();
+                    ctx.ellipse(0, 5, 2, 8, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                
+                // Yellow center
+                ctx.fillStyle = '#ffdf00';
+                ctx.beginPath();
+                ctx.arc(0, 0, 1.5, 0, Math.PI*2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawProtea(ctx, color) {
+            const baseColor = color || '#ffb6c1';
+            const edgeColor = adjustColor(baseColor, -40);
+            
+            // Thick stem
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(0, 100);
+            ctx.stroke();
+
+            // Bracts (Petal-like outer layers)
+            const count = 14;
+            for(let i=0; i<count; i++) {
+                ctx.save();
+                const angle = (i/count) * Math.PI * 2;
+                ctx.rotate(angle);
+                
+                const grad = ctx.createLinearGradient(0, 0, 0, -60);
+                grad.addColorStop(0, edgeColor);
+                grad.addColorStop(1, baseColor);
+                ctx.fillStyle = grad;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-15, -30, 0, -65);
+                ctx.quadraticCurveTo(15, -30, 0, 0);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+            
+            // Fuzz/Center mass
+            const centerGrad = ctx.createRadialGradient(0, -20, 0, 0, -20, 30);
+            centerGrad.addColorStop(0, '#fff');
+            centerGrad.addColorStop(1, baseColor);
+            ctx.fillStyle = centerGrad;
+            ctx.beginPath();
+            ctx.ellipse(0, -25, 20, 30, 0, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Fine hairs
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+            ctx.lineWidth = 0.5;
+            for(let h=0; h<40; h++) {
+                const a = Math.random()*Math.PI*2;
+                const r = Math.random()*20;
+                ctx.beginPath();
+                ctx.moveTo(Math.cos(a)*r, -25 + Math.sin(a)*r);
+                ctx.lineTo(Math.cos(a)*(r+10), -25 + Math.sin(a)*(r+10));
+                ctx.stroke();
+            }
+        }
+
+        function drawBabysBreath(ctx) {
+            // Delicate cloud structure
+            ctx.strokeStyle = '#6b8e23';
+            ctx.lineWidth = 0.5;
+            
+            const drawBranch = (bx, by, depth) => {
+                if (depth <= 0) {
+                    // Draw tiny white flower dots
+                    ctx.fillStyle = 'white';
+                    for(let d=0; d<3; d++) {
+                        ctx.beginPath();
+                        ctx.arc(bx + (Math.random()-0.5)*8, by + (Math.random()-0.5)*8, 1.5, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                    return;
+                }
+                
+                const branches = 2;
+                for(let i=0; i<branches; i++) {
+                    const tx = bx + (Math.random()-0.5)*30;
+                    const ty = by - 20 - Math.random()*20;
+                    ctx.beginPath();
+                    ctx.moveTo(bx, by);
+                    ctx.lineTo(tx, ty);
+                    ctx.stroke();
+                    drawBranch(tx, ty, depth - 1);
+                }
+            };
+            
+            drawBranch(0, 80, 3);
+        }
+
+        function drawEucalyptus(ctx, color) {
+            const baseColor = color || '#aabca6';
+            const stemColor = adjustColor(baseColor, -50);
+            
+            // Stem
+            ctx.strokeStyle = stemColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(0, 95);
+            ctx.stroke();
+
+            // Round blue-green leaves
+            for(let i=0; i<8; i++) {
+                const y = -10 - i*12;
+                [-1, 1].forEach(dir => {
+                    ctx.save();
+                    ctx.translate(dir * 2, y);
+                    ctx.rotate(dir * 0.4 + (Math.random()-0.5)*0.2);
+                    
+                    const grad = ctx.createRadialGradient(0,0,0, 0,0,15);
+                    grad.addColorStop(0, baseColor);
+                    grad.addColorStop(1, adjustColor(baseColor, -20));
+                    ctx.fillStyle = grad;
+                    
+                    ctx.beginPath();
+                    ctx.ellipse(dir * 12, 0, 14, 12, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    
+                    // Center vein
+                    ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                    ctx.beginPath();
+                    ctx.moveTo(0,0);
+                    ctx.lineTo(dir * 24, 0);
+                    ctx.stroke();
+                    
+                    ctx.restore();
+                });
+            }
+        }
+
+        function drawFern(ctx, color) {
+            const baseColor = color || '#32612d';
+            
+            // Tapered central stem
+            ctx.strokeStyle = baseColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 90);
+            ctx.quadraticCurveTo(20, 0, 0, -100);
+            ctx.stroke();
+
+            // Fronds
+            for(let i=0; i<25; i++) {
+                const t = i/25;
+                const y = 90 - t*190;
+                const spread = (1 - t) * 40;
+                
+                [-1, 1].forEach(dir => {
+                    ctx.save();
+                    ctx.translate(t*dir*10, y);
+                    ctx.rotate(dir * 1.2 * (1-t));
+                    
+                    ctx.fillStyle = baseColor;
+                    ctx.beginPath();
+                    ctx.ellipse(dir * spread/2, 0, spread/2, 2, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            }
+        }
+
+        function drawDustyMiller(ctx, color) {
+            const baseColor = color || '#c2d1d1';
+            
+            // Stem
+            ctx.strokeStyle = adjustColor(baseColor, -20);
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(0, 80);
+            ctx.stroke();
+
+            // Lobed velvety leaves
+            for(let i=0; i<6; i++) {
+                ctx.save();
+                const angle = (i/6)*Math.PI*2;
+                ctx.rotate(angle);
+                
+                ctx.fillStyle = baseColor;
+                ctx.shadowColor = 'rgba(0,0,0,0.1)';
+                ctx.shadowBlur = 5;
+                
+                // Draw a lobed leaf shape
+                ctx.beginPath();
+                ctx.moveTo(0,0);
+                for(let l=0; l<3; l++) {
+                    const r = 20 + l*15;
+                    ctx.bezierCurveTo(-15, -r+10, -15, -r-10, 0, -r);
+                    ctx.bezierCurveTo(15, -r-10, 15, -r+10, 0, 0);
+                }
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawDetailedLeaf(ctx, x, y, rotation, width=6, height=15, color='#4a7c43') {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.fillStyle = color;
+            ctx.shadowColor = 'rgba(0,0,0,0.2)';
+            ctx.shadowBlur = 2;
+            
+            ctx.beginPath();
+            ctx.ellipse(0, 0, width, height, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Vein
+            ctx.strokeStyle = adjustColor(color, -40);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, -height + 2);
+            ctx.lineTo(0, height - 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // === WRAPPER DRAWING SYSTEM ===
+        function drawWrapperBack(ctx, type) {
+            if (type === 'monstera') drawMonsteraBack(ctx);
+            else if (type === 'palm') drawPalmBack(ctx);
+            else drawBananaBack(ctx); // Default
+        }
+
+        function drawWrapperFront(ctx, type) {
+            if (type === 'monstera') drawMonsteraFront(ctx);
+            else if (type === 'palm') drawPalmFront(ctx);
+            else drawBananaFront(ctx); // Default
+        }
+
+        // --- BANANA LEAF (Elegant Tropical Fold) ---
+        function drawBananaBack(ctx) {
+            const grad = ctx.createLinearGradient(0, -180, 0, 100);
+            grad.addColorStop(0, '#769145'); // Fresh Green
+            grad.addColorStop(1, '#4f632d'); // Deep Olive
+            ctx.fillStyle = grad;
+            ctx.shadowColor = "rgba(0,0,0,0.2)";
+            ctx.shadowBlur = 10;
+            
+            // Tall backing leaf
+            ctx.beginPath();
+            ctx.moveTo(0, 100);
+            ctx.quadraticCurveTo(-100, -50, -10, -180); // Left bulge
+            ctx.quadraticCurveTo(10, -180, 100, -50);  // Right bulge
+            ctx.quadraticCurveTo(90, 50, 0, 100);
+            ctx.fill();
+            
+            // Midrib
+            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 100);
+            ctx.quadraticCurveTo(5, -50, 0, -180);
+            ctx.stroke();
+            
+            // Detailed Veins
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            for(let y=-160; y<80; y+=20) {
+                // Left veins
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.quadraticCurveTo(-40, y-15, -85, y-10);
+                ctx.stroke();
+                // Right veins
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.quadraticCurveTo(40, y-15, 85, y-10);
+                ctx.stroke();
+            }
+        }
+
+        function drawBananaFront(ctx) {
+            // Cross-over fold
+            const grad = ctx.createLinearGradient(-50, 0, 50, 100);
+            grad.addColorStop(0, '#8aa852');
+            grad.addColorStop(1, '#5d7535');
+            ctx.fillStyle = grad;
+            ctx.shadowColor = "rgba(0,0,0,0.4)";
+            ctx.shadowBlur = 15;
+
+            // Background of front (Shadow fake)
+            ctx.fillStyle = 'rgba(0,0,0,0.15)';
+            ctx.beginPath();
+            ctx.moveTo(0, 140);
+            ctx.lineTo(-65, -10);
+            ctx.lineTo(65, -10);
+            ctx.fill();
+
+            // Left Flap (Under)
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, 150);
+            ctx.lineTo(-70, -30);
+            ctx.quadraticCurveTo(-30, 10, 50, -20); // Neckline sweep
+            ctx.lineTo(0, 150);
+            ctx.fill();
+
+             // Right Flap (Over)
+            const lightGrad = ctx.createLinearGradient(0, 0, 0, 100);
+            lightGrad.addColorStop(0, '#9bb863');
+            lightGrad.addColorStop(1, '#66803b');
+            ctx.fillStyle = lightGrad;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 150); // Pointy bottom
+            ctx.lineTo(70, -30);
+            ctx.quadraticCurveTo(30, 20, -50, -20);
+            ctx.lineTo(0, 150);
+            ctx.fill();
+            
+            // Edges
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            drawNaturalTie(ctx);
+        }
+
+        // --- MONSTERA (Lush Jungle) ---
+        function drawMonsteraBack(ctx) {
+            // Two leaves for fullness
+            const drawLeaf = (offsetX, offsetY, scale, rotate) => {
+                ctx.save();
+                ctx.translate(offsetX, offsetY);
+                ctx.rotate(rotate);
+                ctx.scale(scale, scale);
+                
+                const grad = ctx.createLinearGradient(0, -100, 0, 100);
+                grad.addColorStop(0, '#1e4d2b');
+                grad.addColorStop(1, '#0f2b16');
+                ctx.fillStyle = grad;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, -20);
+                // Heart shape
+                ctx.bezierCurveTo(-60, -80, -100, -20, -10, 100); // Left
+                ctx.bezierCurveTo(100, -20, 60, -80, 0, -20); // Right
+                ctx.fill();
+                
+                // Fenestrations
+                ctx.globalCompositeOperation = 'destination-out';
+                [[-30, 10], [-50, -20], [-20, 40], [30, 10], [50, -20], [20, 40]].forEach(([x, y]) => {
+                     ctx.beginPath();
+                     ctx.ellipse(x, y, 6, 12, 0.5 * Math.sign(x), 0, Math.PI*2);
+                     ctx.fill();
+                });
+                ctx.globalCompositeOperation = 'source-over';
+                
+                ctx.restore();
+            };
+            
+            drawLeaf(-20, -40, 1.1, -0.2);
+            drawLeaf(20, -40, 1.0, 0.2);
+        }
+
+        function drawMonsteraFront(ctx) {
+            // Rolled leaf cone
+            const grad = ctx.createLinearGradient(-60, 0, 60, 100);
+            grad.addColorStop(0, '#2d5a27');
+            grad.addColorStop(1, '#1a3317');
+            ctx.fillStyle = grad;
+            ctx.shadowColor = "rgba(0,0,0,0.3)";
+            ctx.shadowBlur = 10;
+
+            ctx.beginPath();
+            ctx.moveTo(0, 140);
+            ctx.quadraticCurveTo(-70, 80, -80, -40); // Left side high
+            ctx.quadraticCurveTo(0, 40, 80, -20); // Front dip
+            ctx.quadraticCurveTo(70, 80, 0, 140);
+            ctx.fill();
+            
+            // Glossy highlight
+            ctx.fillStyle = 'rgba(255,255,255,0.05)';
+            ctx.beginPath();
+            ctx.ellipse(-20, 40, 30, 60, 0.2, 0, Math.PI*2);
+            ctx.fill();
+
+            drawNaturalTie(ctx);
+        }
+
+        // --- PALM (Sun Palm / Boho) ---
+        function drawPalmBack(ctx) {
+            // Dried Sun Palm (Pleated)
+            const grad = ctx.createRadialGradient(0, 100, 10, 0, 50, 200);
+            grad.addColorStop(0, '#8f9e78'); // Muted green/tan
+            grad.addColorStop(1, '#5c6b4a');
+            ctx.fillStyle = grad;
+
+            const segments = 14;
+            ctx.save();
+            ctx.translate(0, 120); // Low pivot
+            
+            for(let i=0; i<segments; i++) {
+                ctx.save();
+                const angle = (i - segments/2 + 0.5) * 0.18;
+                ctx.rotate(angle);
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                // Sharp spear shape
+                ctx.lineTo(-8, -250); // Long
+                ctx.lineTo(0, -260);  // Point
+                ctx.lineTo(8, -250);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Shadow on one side of pleat
+                ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -260);
+                ctx.lineTo(8, -250);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+            ctx.restore();
+        }
+
+        function drawPalmFront(ctx) {
+            // Woven Band Appearance
+            const grad = ctx.createLinearGradient(0, 0, 0, 100);
+            grad.addColorStop(0, '#708238');
+            grad.addColorStop(1, '#4a5725');
+            ctx.fillStyle = grad;
+            
+            // Base Shape
+            ctx.beginPath();
+            ctx.moveTo(-30, 0);
+            ctx.lineTo(-20, 120);
+            ctx.lineTo(20, 120);
+            ctx.lineTo(30, 0);
+            ctx.quadraticCurveTo(0, 20, -30, 0);
+            ctx.fill();
+            
+            // Weave pattern
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            for(let i=0; i<120; i+=10) {
+                ctx.beginPath();
+                ctx.moveTo(-30 + (i*0.1), i);
+                ctx.lineTo(30 - (i*0.1), i+10);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(30 - (i*0.1), i);
+                ctx.lineTo(-30 + (i*0.1), i+10);
+                ctx.stroke();
+            }
+
+            drawNaturalTie(ctx);
+        }
+
+        function drawNaturalTie(ctx) {
+            ctx.save();
+            ctx.shadowBlur = 2;
+            ctx.shadowColor = "rgba(0,0,0,0.3)";
+            
+            // Raffia strands visual
+            const strands = [
+                {w: 3, c: '#e3cca5', off: -2},
+                {w: 2, c: '#d2b48c', off: 0},
+                {w: 2, c: '#c1a37b', off: 2}
+            ];
+            
+            // Waist band
+            strands.forEach(s => {
+                ctx.strokeStyle = s.c;
+                ctx.lineWidth = s.w;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-25, 60 + s.off);
+                ctx.quadraticCurveTo(0, 70 + s.off, 25, 60 + s.off);
+                ctx.stroke();
+            });
+            
+            // Bow / Knot
+            ctx.translate(0, 65);
+            ctx.strokeStyle = '#e3cca5';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            
+            // Loops with floppy natural feel
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-20, -20, -50, 10, -10, 10); // Left loop
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(20, -20, 50, 10, 10, 10); // Right loop
+            ctx.stroke();
+            
+            // Hanging ends
+            ctx.strokeStyle = '#d2b48c';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-15, 30, -25, 60);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(15, 35, 30, 55);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawGreeneryBackground(ctx, flowers) {
+             const spread = Math.min(1.4, 0.6 + flowers.length * 0.08);
+             const leafCount = 8 + Math.floor(flowers.length / 1.5);
+             
+             // Filler greens (Eucalyptus, Silver Dollar, Fern tones)
+             const colors = ['#4a7c43', '#556b2f', '#6b8e23', '#729c69', '#5f8a5f'];
+             
+             // Draw leaves fanning out from behind
+             for (let i = 0; i < leafCount; i++) {
+                 ctx.save();
+                 // Fan out
+                 const pct = i / Math.max(1, leafCount - 1);
+                 const angle = (pct * spread) - (spread / 2);
+                 ctx.rotate(angle);
+                 
+                 // Variation
+                 const scale = 0.8 + Math.random() * 0.4;
+                 const length = 130 + Math.random() * 60;
+                 const color = colors[Math.floor(Math.random() * colors.length)];
+                 const xJitter = (Math.random() - 0.5) * 20;
+                 
+                 // Main leaf
+                 drawDetailedLeaf(ctx, xJitter, -length, (Math.random()-0.5)*0.2, 8*scale, 25*scale, color);
+                 
+                 // Side leaves to create a stem effect
+                 const pairs = Math.floor(Math.random() * 3) + 1;
+                 for(let j=1; j<=pairs; j++) {
+                     const yOff = -length + (j*15*scale);
+                     if (yOff > -40) continue; 
+                     
+                     // Right
+                     drawDetailedLeaf(ctx, xJitter + 10*scale, yOff, 0.6, 6*scale, 15*scale, color);
+                     // Left
+                     drawDetailedLeaf(ctx, xJitter - 10*scale, yOff, -0.6, 6*scale, 15*scale, color);
+                 }
+                 
+                 ctx.restore();
+             }
+        }
+
+        function drawBouquet(canvasId, isPreview = false) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Seeded Random for consistency across redrawing
+            const rnd = mulberry32(state.seed || 12345);
+            const originalRandom = Math.random;
+            Math.random = rnd;
+
+            const centerX = canvas.width / 2;
+            const baseY = canvas.height - 120;
+            
+            let flowers = [];
+            
+            if (canvasId === 'hero-bouquet') {
+                // Random assortment for hero
+                const sampleIds = ['rose-red', 'peony', 'sunflower', 'lily-white', 'tulip-pink'];
+                for(let i=0; i<12; i++) {
+                     const type = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+                     flowers.push(type);
+                }
+            } else {
+                 Object.entries(state.selectedFlowers).forEach(([id, qty]) => {
+                     const flower = flowerTypes.find(f => f.id === id);
+                     if(flower) {
+                         for(let i=0; i<qty; i++) flowers.push(flower);
+                     }
+                 });
+                 
+                 if (flowers.length === 0) {
+                     ctx.fillStyle = '#9ca3af';
+                     ctx.font = 'italic 18px serif';
+                     ctx.textAlign = 'center';
+                     ctx.fillText('Select flowers to build your bouquet...', centerX, canvas.height / 2);
+                     return;
+                 }
+            }
+
+            // --- SCALING & TRANSFORMATION ---
+            // Base scale grows with flower count
+            const baseScale = 0.9 + (flowers.length * 0.015);
+            const totalScale = baseScale * state.zoom;
+
+            // Apply global transform for the bouquet
+            ctx.save();
+            ctx.translate(centerX, baseY);
+            ctx.scale(totalScale, totalScale);
+            // Move up slightly as it grows to keep centered
+            ctx.translate(0, -flowers.length * 2);
+
+            // --- LAYER 1: Wrapper BACK ---
+            drawWrapperBack(ctx, state.wrapper);
+            
+            // --- LAYER 1.5: Greenery Background ---
+            drawGreeneryBackground(ctx, flowers);
+
+            // --- LAYER 2: Flowers ---
+            // Shuffle deterministically using the seeded random
+            const flowersWithSeeds = flowers.map(f => ({ flower: f, sortVal: Math.random() }));
+            flowersWithSeeds.sort((a, b) => a.sortVal - b.sortVal);
+            flowers = flowersWithSeeds.map(obj => obj.flower);            
+            const total = flowers.length;
+            const rowCount = Math.max(1, Math.ceil(total / 4)); 
+            
+            let flowerIndex = 0;
+            let remaining = total;
+
+            // Distribute into rows (Back to Front)
+            const layerGroups = [];
+            for(let r = 0; r < rowCount; r++) {
+                let count = Math.ceil(remaining / (rowCount - r));
+                let rowFlowers = flowers.slice(flowerIndex, flowerIndex + count);
+                layerGroups.push(rowFlowers);
+                flowerIndex += count;
+                remaining -= count;
+            }
+            
+            // Draw Flowers
+            layerGroups.forEach((group, rowIndex) => {
+                // Tighter clustering for the "in-wrapper" look
+                const step = 100 / Math.max(rowCount, 1);
+                const yBase = -160 + (rowIndex * step); 
+                
+                const baseSpread = 1.2 - (rowIndex * 0.2); 
+                const rowSpread = Math.min(baseSpread, (group.length * 0.25) + 0.2); 
+                
+                group.forEach((flower, i) => {
+                    let pct = 0.5;
+                    if (group.length > 1) pct = i / (group.length - 1);
+                    
+                    const angle = (pct * rowSpread) - (rowSpread / 2);
+                    
+                    const jitterX = (Math.random() - 0.5) * 15;
+                    const jitterY = (Math.random() - 0.5) * 15;
+                    const jitterAngle = (Math.random() - 0.5) * 0.2;
+                    
+                    // Fan out from center
+                    const radius = 90 + (rowCount - rowIndex) * 15; 
+                    const x = (Math.sin(angle) * radius) + jitterX; // Relative to center
+                    
+                    const archDrop = (1 - Math.cos(angle)) * 30; 
+                    const y = yBase + archDrop + jitterY; // Relative to center
+                    
+                    const scale = 0.7 + (rowIndex * 0.05); 
+                    const rotation = angle + jitterAngle;
+                    
+                    drawPaintedFlower(ctx, flower.type, x, y, scale, rotation, flower.color);
+                });
+            });
+
+            // --- LAYER 3: Wrapper FRONT ---
+            drawWrapperFront(ctx, state.wrapper);
+            
+            ctx.restore(); // Restore main transform
+            Math.random = originalRandom; // Restore original random
+        }
+
+        // ==================== BOKEH BACKGROUND ====================
+        function createBokeh() {
+            const container = document.getElementById('bokeh-container');
+            const colors = ['#ffb6c1', '#ffc0cb', '#dda0dd', '#f8c8dc', '#e6e6fa', '#f0d4e8'];
+            
+            for (let i = 0; i < 15; i++) {
+                const bokeh = document.createElement('div');
+                bokeh.className = 'bokeh';
+                const size = Math.random() * 150 + 80;
+                bokeh.style.width = size + 'px';
+                bokeh.style.height = size + 'px';
+                bokeh.style.background = colors[Math.floor(Math.random() * colors.length)];
+                bokeh.style.left = Math.random() * 100 + 'vw';
+                bokeh.style.top = Math.random() * 100 + 'vh';
+                bokeh.style.animationDelay = Math.random() * 20 + 's';
+                bokeh.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(bokeh);
+            }
+        }
+
+        // ==================== UI FUNCTIONS ====================
+        // ==================== UI FUNCTIONS ====================
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                if (['builder', 'letter', 'preview', 'share'].includes(sectionId)) {
+                    progressBar.classList.remove('hidden');
+                    updateProgressBar(sectionId);
+                } else {
+                    progressBar.classList.add('hidden');
+                }
+            }
+            
+            // Draw appropriate bouquet
+            setTimeout(() => {
+                if (sectionId === 'landing') drawBouquet('hero-bouquet');
+                if (sectionId === 'builder') drawBouquet('builder-bouquet');
+                if (sectionId === 'preview') {
+                    drawBouquet('preview-bouquet', true);
+                    updatePreviewDetails();
+                }
+                if (sectionId === 'share') generateShareLink();
+            }, 100);
+            
+            window.scrollTo(0, 0);
+        }
+
+        function updateProgressBar(sectionId) {
+            const dots = document.querySelectorAll('.step-dot');
+            if (dots.length === 0) return;
+
+            const stepMap = { 'builder': 1, 'letter': 2, 'preview': 3, 'share': 4 };
+            const currentStep = stepMap[sectionId] || 1;
+            
+            dots.forEach((dot, index) => {
+                if (index < currentStep) {
+                    dot.classList.add('active');
+                    dot.style.background = '#d4a5c4';
+                } else {
+                    dot.classList.remove('active');
+                    dot.style.background = '#f0d4e8';
+                }
+            });
+            
+            document.querySelectorAll('.step-line').forEach((line, index) => {
+                if (index < currentStep - 1) {
+                    line.style.background = '#d4a5c4';
+                } else {
+                    line.style.background = '#f0d4e8';
+                }
+            });
+        }
+
+        function goToStep(step) {
+            const sections = ['builder', 'letter', 'preview', 'share'];
+            showSection(sections[step - 1]);
+        }
+
+        function renderFlowerGrid() {
+            const grid = document.getElementById('flower-grid');
+            grid.innerHTML = flowerTypes.map(flower => `
+                <div class="flower-card glass rounded-xl p-4 ${state.selectedFlowers[flower.id] ? 'selected' : ''}" 
+                     onclick="toggleFlower('${flower.id}')" id="card-${flower.id}">
+                    <div class="h-32 bg-gradient-to-b from-rose-50 to-white rounded-lg mb-3 flex items-center justify-center">
+                        <canvas id="thumb-${flower.id}" width="80" height="80"></canvas>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-gray-800">${flower.name}</h3>
+                    <p class="text-xs text-gray-500 mb-2">${flower.symbol}</p>
+                    <p class="text-rose-600 font-bold mb-3">$${flower.price}/stem</p>
+                    <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                        <input type="range" min="0" max="12" value="${state.selectedFlowers[flower.id] || 0}" 
+                               onchange="updateFlowerQuantity('${flower.id}', this.value)" class="flex-1">
+                        <span class="text-sm font-bold w-6 text-center text-gray-700" id="qty-${flower.id}">${state.selectedFlowers[flower.id] || 0}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Draw thumbnails
+            setTimeout(() => {
+                flowerTypes.forEach(flower => {
+                    const canvas = document.getElementById(`thumb-${flower.id}`);
+                    if (canvas) {
+                        const ctx = canvas.getContext('2d');
+                        ctx.translate(40, 60);
+                        drawPaintedFlower(ctx, flower.type, 0, 0, 0.6, 0, flower.color);
+                    }
+                });
+            }, 50);
+        }
+
+        function toggleFlower(flowerId) {
+            if (!state.selectedFlowers[flowerId]) {
+                state.selectedFlowers[flowerId] = 1;
+            } else {
+                delete state.selectedFlowers[flowerId];
+            }
+            updateFlowerDisplay();
+        }
+
+        function updateFlowerQuantity(flowerId, quantity) {
+            quantity = parseInt(quantity);
+            if (quantity === 0) {
+                delete state.selectedFlowers[flowerId];
+            } else {
+                state.selectedFlowers[flowerId] = quantity;
+            }
+            document.getElementById(`qty-${flowerId}`).textContent = quantity;
+            updateFlowerDisplay();
+        }
+
+        function updateFlowerDisplay() {
+            flowerTypes.forEach(flower => {
+                const card = document.getElementById(`card-${flower.id}`);
+                if (card) {
+                    if (state.selectedFlowers[flower.id]) {
+                        card.classList.add('selected');
+                    } else {
+                        card.classList.remove('selected');
+                    }
+                }
+            });
+            
+            const totalStems = Object.values(state.selectedFlowers).reduce((a, b) => a + b, 0);
+            const totalPrice = Object.entries(state.selectedFlowers).reduce((sum, [id, qty]) => {
+                const flower = flowerTypes.find(f => f.id === id);
+                return sum + (flower ? flower.price * qty : 0);
+            }, 0);
+            
+            document.getElementById('total-stems').textContent = totalStems;
+            document.getElementById('total-price').textContent = `$${totalPrice.toFixed(2)}`;
+            
+            const listContainer = document.getElementById('selected-list');
+            if (totalStems === 0) {
+                listContainer.innerHTML = '<p class="text-gray-400 italic text-center py-4">No flowers selected yet</p>';
+            } else {
+                listContainer.innerHTML = Object.entries(state.selectedFlowers).map(([id, qty]) => {
+                    const flower = flowerTypes.find(f => f.id === id);
+                    return `<div class="flex justify-between items-center bg-white/60 p-3 rounded-lg">
+                        <span class="font-medium text-gray-700">${flower.name}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-rose-600 font-bold">x${qty}</span>
+                            <span class="text-gray-500 text-sm">$${(flower.price * qty).toFixed(2)}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            
+            drawBouquet('builder-bouquet');
+        }
+
+        // ==================== LETTER FUNCTIONS ====================
+        function loadTemplate() {
+            const template = document.getElementById('letter-template').value;
+            const textarea = document.getElementById('love-letter');
+            if (template && letterTemplates[template]) {
+                textarea.value = letterTemplates[template];
+                updateWordCount();
+            }
+        }
+
+        function setFont(font) {
+            state.letterFont = font;
+            const textarea = document.getElementById('love-letter');
+            textarea.className = 'w-full h-full min-h-[450px] bg-transparent border-none resize-none focus:outline-none text-lg leading-relaxed text-gray-700';
+            if (font === 'serif') textarea.classList.add('font-serif');
+            else if (font === 'cursive') textarea.classList.add('font-script', 'text-xl');
+            else textarea.classList.add('font-sans');
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('love-letter').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('word-count').textContent = words;
+            state.letter = text;
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    state.photo = e.target.result;
+                    document.getElementById('uploaded-photo').src = e.target.result;
+                    document.getElementById('photo-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // ==================== PREVIEW & SHARE ====================
+        function updatePreviewDetails() {
+            state.recipient = document.getElementById('recipient-name').value || 'My Love';
+            state.sender = document.getElementById('sender-name').value || 'Secret Admirer';
+            
+            document.getElementById('preview-recipient').textContent = state.recipient;
+            document.getElementById('preview-sender').textContent = state.sender;
+            
+            const flowersList = document.getElementById('preview-flowers');
+            const totalStems = Object.values(state.selectedFlowers).reduce((a, b) => a + b, 0);
+            
+            if (totalStems === 0) {
+                flowersList.innerHTML = '<li class="italic text-gray-500">A beautiful surprise awaits...</li>';
+            } else {
+                flowersList.innerHTML = Object.entries(state.selectedFlowers).map(([id, qty]) => {
+                    const flower = flowerTypes.find(f => f.id === id);
+                    return `<li class="flex justify-between items-center py-1"><span>${flower.name}</span><span class="text-rose-500 font-medium">x${qty}</span></li>`;
+                }).join('');
+            }
+            
+            const letterPreview = state.letter || 'A heartfelt letter sealed with love...';
+            document.getElementById('preview-letter-text').textContent = letterPreview.substring(0, 150) + (letterPreview.length > 150 ? '...' : '');
+        }
+
+        function readFullLetter() {
+            document.getElementById('full-letter-content').textContent = state.letter || 'No letter written yet...';
+            document.getElementById('letter-modal').classList.remove('hidden');
+            createHeartBurst(event.clientX, event.clientY);
+        }
+
+        function closeLetterModal() {
+            document.getElementById('letter-modal').classList.add('hidden');
+        }
+
+        function createHeartBurst(x, y) {
+            const container = document.body;
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'absolute text-2xl animate-ping';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.transform = `translate(${(Math.random()-0.5)*100}px, ${(Math.random()-0.5)*100}px)`;
+                heart.style.opacity = '0';
+                heart.style.transition = 'all 1s ease-out';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        // ==================== SHAREABLE LINK SYSTEM ====================
+        function generateShareLink() {
+            // Serialize state to a URL-safe string
+            const shareData = {
+                f: state.selectedFlowers, // Flowers
+                w: state.wrapper,         // Wrapper
+                r: state.recipient,       // Recipient Name
+                s: state.sender,          // Sender Name
+                l: state.letter,          // Letter Content
+                t: state.letterFont,      // Font Type
+                sd: state.seed            // Layout Seed
+            };
+            
+            const jsonString = JSON.stringify(shareData);
+            const encodedData = btoa(encodeURIComponent(jsonString)); // Base64 encode
+            
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?data=${encodedData}`;
+            
+            const linkInput = document.getElementById('share-link');
+            if (linkInput) linkInput.value = shareUrl;
+            
+            // Generate QR Code (Simulation for visual)
+            drawQrCode(shareUrl);
+        }
+
+        function drawQrCode(url) {
+            const canvas = document.getElementById('qrcode');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 180;
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Pattern (Pseudo-random based on URL length)
+            ctx.fillStyle = '#2d3436';
+            const seed = url.length;
+            
+            for (let i = 0; i < 25; i++) {
+                for (let j = 0; j < 25; j++) {
+                    // Create a deterministic pattern
+                    if ((i*j + i + j + seed) % 2 === 0) {
+                        ctx.fillStyle = (i*j)%7===0 ? '#d4a5c4' : '#2d3436';
+                        ctx.fillRect(10 + i * 6, 10 + j * 6, 5, 5);
+                    }
+                }
+            }
+            
+            // Finder Patterns
+            ctx.fillStyle = '#c49bb0';
+            const drawFinder = (x, y) => {
+                ctx.fillStyle = '#2d3436';
+                ctx.fillRect(x, y, 30, 30);
+                ctx.fillStyle = 'white';
+                ctx.fillRect(x + 5, y + 5, 20, 20);
+                ctx.fillStyle = '#d4a5c4';
+                ctx.fillRect(x + 10, y + 10, 10, 10);
+            };
+            
+            drawFinder(10, 10);
+            drawFinder(size-40, 10);
+            drawFinder(10, size-40);
+        }
+
+        function copyLink() {
+            const linkInput = document.getElementById('share-link');
+            linkInput.select();
+            linkInput.setSelectionRange(0, 99999); // Mobile
+            navigator.clipboard.writeText(linkInput.value).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.classList.add('bg-green-500', 'text-white');
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('bg-green-500', 'text-white');
+                }, 2000);
+            });
+        }
+
+        function shareVia(platform) {
+            const url = encodeURIComponent(document.getElementById('share-link').value);
+            const text = encodeURIComponent(`I painted you a virtual flower bouquet! 💐`);
+            
+            const urls = {
+                'whatsapp': `https://wa.me/?text=${text}%20${url}`,
+                'email': `mailto:?subject=A Hand-Painted Bouquet for You&body=${text}%0A%0A${url}`,
+                'sms': `sms:?&body=${text}%20${url}`
+            };
+            
+            if (urls[platform]) window.open(urls[platform], '_blank');
+        }
+
+        function orderRealFlowers() {
+            alert('Connecting to our partner florist... 🌹');
+        }
+
+        function loadSample() {
+            state.selectedFlowers = { 'rose-red': 5, 'lily-white': 3, 'peony': 2, 'lavender': 4 };
+            state.recipient = 'My Beloved';
+            state.sender = 'Your Secret Admirer';
+            state.letter = "My dearest,\n\nEvery moment with you feels like a beautiful dream. These painted flowers represent the colors you bring to my life.\n\nForever yours,";
+            
+            document.getElementById('recipient-name').value = state.recipient;
+            document.getElementById('sender-name').value = state.sender;
+            document.getElementById('love-letter').value = state.letter;
+            
+            renderFlowerGrid();
+            updateFlowerDisplay();
+            updateWordCount();
+            showSection('preview');
+        }
+
+        function setWrapper(style) {
+            state.wrapper = style;
+            
+            // Update UI
+            document.querySelectorAll('.wrapper-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-emerald-400', 'bg-emerald-50');
+            });
+            document.getElementById('wrap-' + style).classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-50');
+            
+            // Redraw
+            drawBouquet('builder-bouquet');
+        }
+
+        function changeZoom(delta) {
+            const newZoom = state.zoom + delta;
+            if (newZoom >= 0.5 && newZoom <= 3.0) {
+                state.zoom = newZoom;
+                drawBouquet('builder-bouquet');
+            }
+        }
+
+
+        function loadFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const data = params.get('data');
+            
+            if (data) {
+                try {
+                    const jsonString = decodeURIComponent(atob(data));
+                    const shareData = JSON.parse(jsonString);
+                    
+                    // Restore State
+                    state.selectedFlowers = shareData.f || {};
+                    state.wrapper = shareData.w || 'banana';
+                    state.recipient = shareData.r || '';
+                    state.sender = shareData.s || '';
+                    state.letter = shareData.l || '';
+                    state.letterFont = shareData.t || 'serif';
+                    state.seed = shareData.sd || Math.floor(Math.random() * 1000000);
+                    
+                    // Update UI elements to match state
+                    const recipientInput = document.getElementById('recipient-name');
+                    const senderInput = document.getElementById('sender-name');
+                    const letterInput = document.getElementById('love-letter');
+                    
+                    if (recipientInput) recipientInput.value = state.recipient;
+                    if (senderInput) senderInput.value = state.sender;
+                    if (letterInput) letterInput.value = state.letter;
+                    
+                    // Go directly to Preview
+                    setTimeout(() => {
+                        showSection('preview');
+                        drawBouquet('preview-bouquet', true);
+
+                        // --- SHARE MODE MODIFICATIONS ---
+                        // 1. Hide Navigation
+                        const nav = document.querySelector('nav');
+                        if (nav) nav.style.display = 'none';
+
+                        // 2. Adjust Layout Padding (Remove top padding for nav)
+                        const previewSection = document.getElementById('preview');
+                        if (previewSection) {
+                            previewSection.classList.remove('pt-36');
+                            previewSection.classList.add('pt-8');
+                        }
+
+                        // 3. Hide Unwanted Elements (Title, Contents List, and Generate Link Button)
+                        const elementsToHide = [
+                            'preview-title', 
+                            'preview-contents-list', 
+                            'btn-generate-link'
+                        ];
+                        elementsToHide.forEach(id => {
+                            const el = document.getElementById(id);
+                            if (el) el.style.display = 'none';
+                        });
+
+                        // 4. Apply Letter Styling
+                        const letterText = document.getElementById('preview-letter-text');
+                        if (letterText) {
+                            // Keep the truncated preview from updatePreviewDetails()
+                            
+                            // Apply chosen font
+                            letterText.classList.remove('font-serif', 'font-sans', 'font-script');
+                            if (state.letterFont === 'cursive') letterText.classList.add('font-script', 'text-xl');
+                            else if (state.letterFont === 'sans') letterText.classList.add('font-sans');
+                            else letterText.classList.add('font-serif');
+                        }
+
+                    }, 500);
+                    
+                } catch (e) {
+                    console.error('Failed to load bouquet data:', e);
+                }
+            } else {
+                // Default Landing Animation
+                createBokeh();
+                drawBouquet('hero-bouquet');
+            }
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFlowerGrid();
+            loadFromUrl();
+        });
+    </script>
+</body>
+</html>
