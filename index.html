@@ -334,18 +334,38 @@
                     <!-- Wrapper Selection -->
                     <div class="glass rounded-2xl p-6 mt-6">
                         <h2 class="font-serif text-2xl mb-4 text-gray-800">Choose Wrapping Style</h2>
-                        <div class="grid grid-cols-3 gap-4">
-                            <button onclick="setWrapper('banana')" id="wrap-banana" class="wrapper-btn ring-2 ring-emerald-400 bg-emerald-50 p-3 rounded-xl flex flex-col items-center gap-2 transition hover:bg-emerald-100">
-                                <div class="w-8 h-8 rounded-full bg-[#4a7c43]"></div>
-                                <span class="font-serif text-sm">Banana Leaf</span>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <button onclick="setWrapper('banana')" id="wrap-banana" class="wrapper-btn ring-2 ring-emerald-400 bg-emerald-50 p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#4a7c43]"></div>
+                                <span class="font-serif text-xs">Banana Leaf</span>
                             </button>
-                            <button onclick="setWrapper('monstera')" id="wrap-monstera" class="wrapper-btn p-3 rounded-xl flex flex-col items-center gap-2 transition hover:bg-emerald-100">
-                                <div class="w-8 h-8 rounded-full bg-[#2d5a27]"></div>
-                                <span class="font-serif text-sm">Monstera Wrap</span>
+                            <button onclick="setWrapper('silk')" id="wrap-silk" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#fdf2f8] border border-pink-200"></div>
+                                <span class="font-serif text-xs">Silk & Lace</span>
                             </button>
-                            <button onclick="setWrapper('palm')" id="wrap-palm" class="wrapper-btn p-3 rounded-xl flex flex-col items-center gap-2 transition hover:bg-emerald-100">
-                                <div class="w-8 h-8 rounded-full bg-[#556b2f]"></div>
-                                <span class="font-serif text-sm">Royal Palm</span>
+                            <button onclick="setWrapper('botanical')" id="wrap-botanical" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#d2b48c] border-2 border-dashed border-[#4a7c43]"></div>
+                                <span class="font-serif text-xs">Botanical Kraft</span>
+                            </button>
+                            <button onclick="setWrapper('burlap')" id="wrap-burlap" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#a68a64]"></div>
+                                <span class="font-serif text-xs">Rustic Burlap</span>
+                            </button>
+                            <button onclick="setWrapper('furoshiki')" id="wrap-furoshiki" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#8a9a5b]"></div>
+                                <span class="font-serif text-xs">Furoshiki Linen</span>
+                            </button>
+                            <button onclick="setWrapper('kraft')" id="wrap-kraft" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#5d6b4a]"></div>
+                                <span class="font-serif text-xs">Eco Matte Kraft</span>
+                            </button>
+                            <button onclick="setWrapper('honeycomb')" id="wrap-honeycomb" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#f3f4f6] border border-gray-300"></div>
+                                <span class="font-serif text-xs">Honeycomb</span>
+                            </button>
+                            <button onclick="setWrapper('tissue')" id="wrap-tissue" class="wrapper-btn p-2 rounded-xl flex flex-col items-center gap-1 transition-all hover:scale-105">
+                                <div class="w-6 h-6 rounded-full bg-[#e9edc9] shadow-inner"></div>
+                                <span class="font-serif text-xs">Layered Tissue</span>
                             </button>
                         </div>
                     </div>
@@ -491,7 +511,7 @@ Every moment with you feels like a dream I never want to wake up from..."
                         </div>
 
                         <div id="preview-contents-list" class="mb-6">
-                            <h4 class="font-serif text-lg mb-3 text-gray-800">💐 Bouquet Contents:</h4>
+                            <h4 class="font-serif text-lg mb-3 text-gray-800 border-b border-rose-100 pb-1">Selected Flowers:</h4>
                             <ul id="preview-flowers" class="space-y-2 text-sm text-gray-600 max-h-40 overflow-y-auto">
                                 <!-- Populated by JS -->
                             </ul>
@@ -1674,239 +1694,588 @@ Every moment with you feels like a dream I never want to wake up from..."
 
         // === WRAPPER DRAWING SYSTEM ===
         function drawWrapperBack(ctx, type) {
-            if (type === 'monstera') drawMonsteraBack(ctx);
-            else if (type === 'palm') drawPalmBack(ctx);
+            if (type === 'silk') drawSilkBack(ctx);
+            else if (type === 'burlap') drawHessianBack(ctx);
+            else if (type === 'botanical') drawBotanicalBack(ctx);
+            else if (type === 'furoshiki') drawFuroshikiBack(ctx);
+            else if (type === 'kraft') drawKraftBack(ctx);
+            else if (type === 'honeycomb') drawHoneycombBack(ctx);
+            else if (type === 'tissue') drawTissueBack(ctx);
             else drawBananaBack(ctx); // Default
         }
 
         function drawWrapperFront(ctx, type) {
-            if (type === 'monstera') drawMonsteraFront(ctx);
-            else if (type === 'palm') drawPalmFront(ctx);
+            if (type === 'silk') drawSilkFront(ctx);
+            else if (type === 'burlap') drawHessianFront(ctx);
+            else if (type === 'botanical') drawBotanicalFront(ctx);
+            else if (type === 'furoshiki') drawFuroshikiFront(ctx);
+            else if (type === 'kraft') drawKraftFront(ctx);
+            else if (type === 'honeycomb') drawHoneycombFront(ctx);
+            else if (type === 'tissue') drawTissueFront(ctx);
             else drawBananaFront(ctx); // Default
         }
 
-        // --- BANANA LEAF (Elegant Tropical Fold) ---
+        // --- BANANA LEAF (Detailed Tropical) ---
         function drawBananaBack(ctx) {
             const grad = ctx.createLinearGradient(0, -180, 0, 100);
-            grad.addColorStop(0, '#769145'); // Fresh Green
-            grad.addColorStop(1, '#4f632d'); // Deep Olive
+            grad.addColorStop(0, '#769145');
+            grad.addColorStop(0.6, '#4f632d');
+            grad.addColorStop(1, '#2d3b1a'); // Darker bottom
             ctx.fillStyle = grad;
-            ctx.shadowColor = "rgba(0,0,0,0.2)";
-            ctx.shadowBlur = 10;
+            ctx.shadowColor = "rgba(0,0,0,0.3)";
+            ctx.shadowBlur = 15;
             
-            // Tall backing leaf
+            // Back leaf with irregular serrated edges
             ctx.beginPath();
             ctx.moveTo(0, 100);
-            ctx.quadraticCurveTo(-100, -50, -10, -180); // Left bulge
-            ctx.quadraticCurveTo(10, -180, 100, -50);  // Right bulge
-            ctx.quadraticCurveTo(90, 50, 0, 100);
+            for(let i=0; i<=25; i++) {
+                const t = i/25;
+                const angle = Math.PI + (t * Math.PI);
+                const r = 105 + (Math.sin(t*20)*3) + (Math.cos(t*40)*2); // More jagged
+                const x = Math.cos(angle) * r;
+                const y = -40 + Math.sin(angle) * 150;
+                ctx.lineTo(x, y);
+            }
+            ctx.closePath();
             ctx.fill();
             
-            // Midrib
-            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
-            ctx.lineWidth = 3;
+            // High-Contrast Midrib
+            ctx.strokeStyle = '#253314';
+            ctx.lineWidth = 5;
             ctx.beginPath();
             ctx.moveTo(0, 100);
-            ctx.quadraticCurveTo(5, -50, 0, -180);
+            ctx.quadraticCurveTo(10, -50, 0, -190);
             ctx.stroke();
             
-            // Detailed Veins
-            ctx.lineWidth = 1;
-            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-            for(let y=-160; y<80; y+=20) {
-                // Left veins
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.quadraticCurveTo(-40, y-15, -85, y-10);
-                ctx.stroke();
-                // Right veins
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.quadraticCurveTo(40, y-15, 85, y-10);
-                ctx.stroke();
+            // Extreme White Shine Midrib
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-1, 100);
+            ctx.quadraticCurveTo(9, -50, -1, -190);
+            ctx.stroke();
+            
+            // High-detail lateral veins
+            for(let y=-175; y<80; y+=12) {
+                [-1, 1].forEach(dir => {
+                    // Dark vein shadow
+                    ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.quadraticCurveTo(dir*50, y-20, dir*95, y-10);
+                    ctx.stroke();
+                    
+                    // Bright vein highlight
+                    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y-1);
+                    ctx.quadraticCurveTo(dir*50, y-21, dir*95, y-11);
+                    ctx.stroke();
+                });
             }
         }
 
         function drawBananaFront(ctx) {
-            // Cross-over fold
             const grad = ctx.createLinearGradient(-50, 0, 50, 100);
             grad.addColorStop(0, '#8aa852');
             grad.addColorStop(1, '#5d7535');
             ctx.fillStyle = grad;
-            ctx.shadowColor = "rgba(0,0,0,0.4)";
-            ctx.shadowBlur = 15;
 
-            // Background of front (Shadow fake)
-            ctx.fillStyle = 'rgba(0,0,0,0.15)';
+            // Background Shadow
+            ctx.fillStyle = 'rgba(0,0,0,0.2)';
             ctx.beginPath();
             ctx.moveTo(0, 140);
-            ctx.lineTo(-65, -10);
-            ctx.lineTo(65, -10);
+            ctx.lineTo(-70, -15);
+            ctx.lineTo(70, -15);
             ctx.fill();
 
-            // Left Flap (Under)
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.moveTo(0, 150);
-            ctx.lineTo(-70, -30);
-            ctx.quadraticCurveTo(-30, 10, 50, -20); // Neckline sweep
-            ctx.lineTo(0, 150);
-            ctx.fill();
-
-             // Right Flap (Over)
-            const lightGrad = ctx.createLinearGradient(0, 0, 0, 100);
-            lightGrad.addColorStop(0, '#9bb863');
-            lightGrad.addColorStop(1, '#66803b');
-            ctx.fillStyle = lightGrad;
-            
-            ctx.beginPath();
-            ctx.moveTo(0, 150); // Pointy bottom
-            ctx.lineTo(70, -30);
-            ctx.quadraticCurveTo(30, 20, -50, -20);
-            ctx.lineTo(0, 150);
-            ctx.fill();
-            
-            // Edges
-            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            
-            drawNaturalTie(ctx);
-        }
-
-        // --- MONSTERA (Lush Jungle) ---
-        function drawMonsteraBack(ctx) {
-            // Two leaves for fullness
-            const drawLeaf = (offsetX, offsetY, scale, rotate) => {
+            // Flaps
+            const drawFlap = (isRight) => {
                 ctx.save();
-                ctx.translate(offsetX, offsetY);
-                ctx.rotate(rotate);
-                ctx.scale(scale, scale);
+                if(isRight) ctx.scale(-1, 1);
                 
-                const grad = ctx.createLinearGradient(0, -100, 0, 100);
-                grad.addColorStop(0, '#1e4d2b');
-                grad.addColorStop(1, '#0f2b16');
-                ctx.fillStyle = grad;
-                
+                const flapGrad = ctx.createLinearGradient(0, 0, 0, 150);
+                flapGrad.addColorStop(0, isRight ? '#9bb863' : '#8aa852');
+                flapGrad.addColorStop(1, isRight ? '#66803b' : '#5d7535');
+                ctx.fillStyle = flapGrad;
+
                 ctx.beginPath();
-                ctx.moveTo(0, -20);
-                // Heart shape
-                ctx.bezierCurveTo(-60, -80, -100, -20, -10, 100); // Left
-                ctx.bezierCurveTo(100, -20, 60, -80, 0, -20); // Right
+                ctx.moveTo(0, 150);
+                ctx.lineTo(-75, -40);
+                // Slight jagged edge on the fold
+                for(let j=0; j<5; j++) {
+                    ctx.lineTo(-75 + (j%2?2:0), -40 + j*10);
+                }
+                ctx.quadraticCurveTo(-30, isRight ? 25 : 15, 60, -25);
+                ctx.lineTo(0, 150);
                 ctx.fill();
                 
-                // Fenestrations
-                ctx.globalCompositeOperation = 'destination-out';
-                [[-30, 10], [-50, -20], [-20, 40], [30, 10], [50, -20], [20, 40]].forEach(([x, y]) => {
-                     ctx.beginPath();
-                     ctx.ellipse(x, y, 6, 12, 0.5 * Math.sign(x), 0, Math.PI*2);
-                     ctx.fill();
-                });
-                ctx.globalCompositeOperation = 'source-over';
-                
+                // Vein detail on flap
+                ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                ctx.lineWidth = 0.5;
+                for(let v=0; v<6; v++) {
+                    ctx.beginPath();
+                    ctx.moveTo(-10 - v*10, 100 - v*20);
+                    ctx.lineTo(-60, -20 + v*10);
+                    ctx.stroke();
+                }
                 ctx.restore();
             };
+
+            drawFlap(false); // Left
+            drawFlap(true);  // Right
             
-            drawLeaf(-20, -40, 1.1, -0.2);
-            drawLeaf(20, -40, 1.0, 0.2);
-        }
-
-        function drawMonsteraFront(ctx) {
-            // Rolled leaf cone
-            const grad = ctx.createLinearGradient(-60, 0, 60, 100);
-            grad.addColorStop(0, '#2d5a27');
-            grad.addColorStop(1, '#1a3317');
-            ctx.fillStyle = grad;
-            ctx.shadowColor = "rgba(0,0,0,0.3)";
-            ctx.shadowBlur = 10;
-
-            ctx.beginPath();
-            ctx.moveTo(0, 140);
-            ctx.quadraticCurveTo(-70, 80, -80, -40); // Left side high
-            ctx.quadraticCurveTo(0, 40, 80, -20); // Front dip
-            ctx.quadraticCurveTo(70, 80, 0, 140);
-            ctx.fill();
-            
-            // Glossy highlight
-            ctx.fillStyle = 'rgba(255,255,255,0.05)';
-            ctx.beginPath();
-            ctx.ellipse(-20, 40, 30, 60, 0.2, 0, Math.PI*2);
-            ctx.fill();
-
             drawNaturalTie(ctx);
         }
 
-        // --- PALM (Sun Palm / Boho) ---
-        function drawPalmBack(ctx) {
-            // Dried Sun Palm (Pleated)
-            const grad = ctx.createRadialGradient(0, 100, 10, 0, 50, 200);
-            grad.addColorStop(0, '#8f9e78'); // Muted green/tan
-            grad.addColorStop(1, '#5c6b4a');
+        // --- SILK & LACE (High Detail Sheen) ---
+        function drawSilkBack(ctx) {
+            const grad = ctx.createLinearGradient(-100, -200, 100, 100);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.3, '#fdf2f8');
+            grad.addColorStop(0.6, '#fbcfe8');
+            grad.addColorStop(1, '#f472b6');
+            ctx.fillStyle = grad;
+            ctx.shadowColor = "rgba(40,0,0,0.15)";
+            ctx.shadowBlur = 25;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 100);
+            ctx.bezierCurveTo(-140, 0, -100, -220, 0, -210);
+            ctx.bezierCurveTo(100, -220, 140, 0, 0, 100);
+            ctx.fill();
+
+            // High-luster vertical ripples
+            ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+            ctx.lineWidth = 0.5;
+            for(let i=0; i<8; i++) {
+                ctx.beginPath();
+                ctx.moveTo(-60+i*15, -180);
+                ctx.quadraticCurveTo(-80+i*15, -90, -30+i*10, 50);
+                ctx.stroke();
+            }
+        }
+
+        function drawSilkFront(ctx) {
+            // Complex fold shape
+            const grad = ctx.createLinearGradient(-100, 0, 100, 150);
+            grad.addColorStop(0, '#fdf2f8');
+            grad.addColorStop(0.5, '#fbcfe8');
+            grad.addColorStop(1, '#db2777');
             ctx.fillStyle = grad;
 
-            const segments = 14;
+            ctx.beginPath();
+            ctx.moveTo(0, 160);
+            ctx.bezierCurveTo(-120, 80, -90, -50, -80, -50);
+            ctx.quadraticCurveTo(0, 40, 80, -50);
+            ctx.bezierCurveTo(90, -50, 120, 80, 0, 160);
+            ctx.fill();
+
+            // Micro-lace texture (Repeating Hexagonal Mesh)
             ctx.save();
-            ctx.translate(0, 120); // Low pivot
+            ctx.clip();
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+            ctx.lineWidth = 0.4;
+            for(let y = -60; y < 160; y += 12) {
+                ctx.beginPath();
+                for(let x = -100; x < 100; x += 12) {
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x+6, y+3);
+                    ctx.lineTo(x+6, y+9);
+                }
+                ctx.stroke();
+            }
             
-            for(let i=0; i<segments; i++) {
+            // Floral Embellishments on lace
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            for(let i=0; i<30; i++) {
+                ctx.beginPath();
+                ctx.arc((Math.random()-0.5)*180, (Math.random()*200)-20, 1.5, 0, Math.PI*2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Darker edge shadow for depth
+            ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            drawSatinRibbon(ctx);
+        }
+
+        function drawSatinRibbon(ctx) {
+            ctx.save();
+            ctx.translate(0, 70);
+            ctx.fillStyle = '#db2777';
+            ctx.strokeStyle = '#be185d';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 35, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            [-1, 1].forEach(dir => {
                 ctx.save();
-                const angle = (i - segments/2 + 0.5) * 0.18;
-                ctx.rotate(angle);
-                
+                ctx.scale(dir, 1);
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
-                // Sharp spear shape
-                ctx.lineTo(-8, -250); // Long
-                ctx.lineTo(0, -260);  // Point
-                ctx.lineTo(8, -250);
-                ctx.closePath();
+                ctx.bezierCurveTo(40, -30, 60, 20, 5, 5);
                 ctx.fill();
-                
-                // Shadow on one side of pleat
-                ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                ctx.stroke();
                 ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(0, -260);
-                ctx.lineTo(8, -250);
-                ctx.fill();
-                
+                ctx.moveTo(5, 5);
+                ctx.quadraticCurveTo(25, 40, 15, 70);
+                ctx.stroke();
                 ctx.restore();
+            });
+            ctx.beginPath();
+            ctx.arc(0, 0, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // --- BURLAP / HESSIAN (Rustic Details) ---
+        function drawHessianBack(ctx) {
+            ctx.fillStyle = '#a68a64';
+            ctx.shadowColor = "rgba(40,30,10,0.3)";
+            ctx.shadowBlur = 10;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 120);
+            ctx.lineTo(-100, -165);
+            ctx.quadraticCurveTo(0, -190, 100, -165);
+            ctx.lineTo(0, 120);
+            ctx.fill();
+
+            // Frayed fibers at the top
+            ctx.strokeStyle = '#8c7352';
+            ctx.lineWidth = 1;
+            for(let i=0; i<40; i++) {
+                const x = -95 + i*5 + (Math.random()-0.5)*5;
+                const y = -175 + (Math.random()*10);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + (Math.random()-0.5)*8, y - 5 - (Math.random()*5));
+                ctx.stroke();
+            }
+
+            // Visible Weave Texture
+            ctx.save();
+            ctx.clip();
+            ctx.lineWidth = 0.5;
+            for(let i=-100; i<100; i+=6) {
+                ctx.strokeStyle = i % 12 ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.1)';
+                ctx.beginPath(); ctx.moveTo(i, -200); ctx.lineTo(i*0.3, 150); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-110, i*2); ctx.lineTo(110, i*2+40); ctx.stroke();
             }
             ctx.restore();
         }
 
-        function drawPalmFront(ctx) {
-            // Woven Band Appearance
-            const grad = ctx.createLinearGradient(0, 0, 0, 100);
-            grad.addColorStop(0, '#708238');
-            grad.addColorStop(1, '#4a5725');
-            ctx.fillStyle = grad;
-            
-            // Base Shape
+        function drawHessianFront(ctx) {
+            // Linen Liner peeking
+            ctx.fillStyle = '#fff9f0';
             ctx.beginPath();
-            ctx.moveTo(-30, 0);
-            ctx.lineTo(-20, 120);
-            ctx.lineTo(20, 120);
-            ctx.lineTo(30, 0);
-            ctx.quadraticCurveTo(0, 20, -30, 0);
+            ctx.moveTo(-90, -55);
+            ctx.lineTo(0, 45);
+            ctx.lineTo(90, -55);
+            ctx.quadraticCurveTo(0, 70, -90, -55);
             ctx.fill();
-            
-            // Weave pattern
-            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-            ctx.lineWidth = 1;
-            for(let i=0; i<120; i+=10) {
-                ctx.beginPath();
-                ctx.moveTo(-30 + (i*0.1), i);
-                ctx.lineTo(30 - (i*0.1), i+10);
-                ctx.stroke();
-                
-                ctx.beginPath();
-                ctx.moveTo(30 - (i*0.1), i);
-                ctx.lineTo(-30 + (i*0.1), i+10);
-                ctx.stroke();
+            // Liner texture
+            ctx.strokeStyle = 'rgba(0,0,0,0.03)';
+            ctx.lineWidth = 0.5;
+            for(let l=0; l<10; l++) {
+                ctx.beginPath(); ctx.moveTo(-80+l*16, -40); ctx.lineTo(0, 40); ctx.stroke();
             }
 
+            const grad = ctx.createLinearGradient(-60, 0, 60, 130);
+            grad.addColorStop(0, '#8c7352');
+            grad.addColorStop(0.5, '#7b6548');
+            grad.addColorStop(1, '#5d4b33');
+            ctx.fillStyle = grad;
+
+            ctx.beginPath();
+            ctx.moveTo(0, 155);
+            ctx.lineTo(-95, -45);
+            ctx.quadraticCurveTo(0, 55, 95, -45);
+            ctx.lineTo(0, 155);
+            ctx.fill();
+            
+            // Frayed edge detail on overlap
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Cross-hatch texture on front
+            ctx.save();
+            ctx.clip();
+            ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+            for(let i = -100; i < 160; i += 7) {
+                ctx.beginPath(); ctx.moveTo(-100, i); ctx.lineTo(100, i + 50); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(100, i); ctx.lineTo(-100, i + 50); ctx.stroke();
+            }
+            ctx.restore();
+            
+            drawTwineTie(ctx);
+        }
+
+        function drawTwineTie(ctx) {
+            ctx.save();
+            ctx.translate(0, 75);
+            ctx.strokeStyle = '#5d4b33';
+            ctx.lineWidth = 2.5;
+            for(let i=0; i<3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(-35, -5 + i*4);
+                ctx.quadraticCurveTo(0, 5 + i*4, 35, -5 + i*4);
+                ctx.stroke();
+            }
+            ctx.lineWidth = 2;
+            [-1, 1].forEach(dir => {
+                ctx.save();
+                ctx.scale(dir, 1);
+                ctx.beginPath();
+                ctx.moveTo(0, 4);
+                ctx.bezierCurveTo(30, -10, 30, 20, 5, 8);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(5, 8);
+                ctx.quadraticCurveTo(15, 25, 10, 45);
+                ctx.stroke();
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        // --- BOTANICAL KRAFT (Realistic Paper Print) ---
+        function drawBotanicalBack(ctx) {
+            ctx.fillStyle = '#d2b48c'; // Base Kraft
+            ctx.beginPath();
+            ctx.moveTo(0, 110);
+            ctx.lineTo(-105, -175);
+            ctx.quadraticCurveTo(0, -200, 105, -175);
+            ctx.lineTo(0, 110);
+            ctx.fill();
+
+            // Paper grain texture (Recycled specs)
+            ctx.save();
+            ctx.clip();
+            ctx.fillStyle = 'rgba(60,40,20,0.1)';
+            for(let i=0; i<300; i++) {
+                ctx.fillRect((Math.random()-0.5)*220, (Math.random()-0.5)*400 - 50, 1.5, 1.5);
+            }
+
+            // High-detail leaf print
+            ctx.strokeStyle = 'rgba(74, 124, 67, 0.4)';
+            ctx.lineWidth = 1.2;
+            for(let i=0; i<25; i++) {
+                const px = (Math.random() - 0.5) * 200;
+                const py = (Math.random() - 0.5) * 350 - 50;
+                const rot = Math.random() * Math.PI;
+                const s = 4 + Math.random() * 6;
+                ctx.beginPath();
+                ctx.ellipse(px, py, s, s*1.4, rot, 0, Math.PI*2);
+                ctx.stroke();
+                // Stem on patterned leaf
+                ctx.beginPath();
+                ctx.moveTo(px, py);
+                ctx.lineTo(px + Math.cos(rot)*s*2, py + Math.sin(rot)*s*2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawBotanicalFront(ctx) {
+            ctx.fillStyle = '#c1a37b';
+            ctx.beginPath();
+            ctx.moveTo(0, 145);
+            ctx.lineTo(-90, -25);
+            ctx.quadraticCurveTo(0, 45, 90, -25);
+            ctx.lineTo(0, 145);
+            ctx.fill();
+
+            // Front pattern and specs
+            ctx.save();
+            ctx.clip();
+            ctx.fillStyle = 'rgba(0,0,0,0.05)';
+            for(let i=0; i<150; i++) ctx.fillRect((Math.random()-0.5)*180, (Math.random()*160)+50, 1, 1);
+            
+            ctx.strokeStyle = 'rgba(74, 124, 67, 0.5)';
+            for(let i=0; i<12; i++) {
+                const px = (Math.random() - 0.5) * 160;
+                const py = (Math.random()*150) + 40;
+                const rot = Math.random() * Math.PI;
+                ctx.beginPath();
+                ctx.ellipse(px, py, 6, 9, rot, 0, Math.PI*2);
+                ctx.stroke();
+            }
+            ctx.restore();
+            
+            // Edge shadow to separate from back
+            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            
+            drawTwineTie(ctx);
+        }
+
+        // --- FUROSHIKI (Double-Stitched Linen) ---
+        function drawFuroshikiBack(ctx) {
+            const grad = ctx.createLinearGradient(0, -200, 0, 120);
+            grad.addColorStop(0, '#94a76c');
+            grad.addColorStop(1, '#5c6b4a');
+            ctx.fillStyle = grad;
+            ctx.shadowColor = "rgba(0,0,0,0.3)";
+            ctx.shadowBlur = 15;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 110);
+            ctx.bezierCurveTo(-120, -20, -100, -210, 0, -200);
+            ctx.bezierCurveTo(100, -210, 120, -20, 0, 110);
+            ctx.fill();
+            
+            // Linen Weave Texture
+            ctx.save();
+            ctx.clip();
+            ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+            ctx.lineWidth = 0.5;
+            for(let i=-120; i<120; i+=4) {
+                ctx.beginPath(); ctx.moveTo(i, -220); ctx.lineTo(i, 150); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(-150, i*1.5); ctx.lineTo(150, i*1.5); ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawFuroshikiFront(ctx) {
+            const grad = ctx.createLinearGradient(-80, 0, 80, 160);
+            grad.addColorStop(0, '#aab88a');
+            grad.addColorStop(1, '#6b7a4f');
+            ctx.fillStyle = grad;
+
+            ctx.beginPath();
+            ctx.moveTo(0, 165);
+            ctx.bezierCurveTo(-100, 120, -125, 0, -75, -40);
+            ctx.quadraticCurveTo(0, 30, 75, -40);
+            ctx.bezierCurveTo(125, 0, 100, 120, 0, 165);
+            ctx.fill();
+
+            // Stitching lines at edges
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.setLineDash([]); // Reset
+
             drawNaturalTie(ctx);
+        }
+
+        // --- ECO MATTE KRAFT (High-Contrast Recycled) ---
+        function drawKraftBack(ctx) {
+            ctx.fillStyle = '#5d6b4a';
+            ctx.shadowColor = 'rgba(0,0,0,0.4)';
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.moveTo(0, 110);
+            ctx.lineTo(-100, -185);
+            ctx.lineTo(100, -185);
+            ctx.lineTo(0, 110);
+            ctx.fill();
+            
+            // Heavy paper grain
+            ctx.fillStyle = 'rgba(0,0,0,0.15)';
+            for(let i=0; i<400; i++) ctx.fillRect((Math.random()-0.5)*220, (Math.random()-0.5)*400 - 50, 1.2, 1.2);
+        }
+
+        function drawKraftFront(ctx) {
+            ctx.fillStyle = '#445131';
+            ctx.beginPath();
+            ctx.moveTo(0, 160);
+            ctx.lineTo(-90, -40);
+            ctx.quadraticCurveTo(0, 35, 90, -40);
+            ctx.lineTo(0, 160);
+            ctx.fill();
+            
+            // Edge wear and highlights
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            drawTwineTie(ctx);
+        }
+
+        // --- LAYERED TISSUE (Transparent Folds) ---
+        function drawTissueBack(ctx) {
+            // Cream base layer
+            ctx.fillStyle = 'rgba(255, 254, 245, 0.7)';
+            ctx.beginPath();
+            ctx.moveTo(0, 110);
+            ctx.bezierCurveTo(-120, -40, -120, -220, 0, -210);
+            ctx.bezierCurveTo(120, -220, 120, -40, 0, 110);
+            ctx.fill();
+
+            // Sage overlapping folds
+            ctx.fillStyle = 'rgba(165, 179, 130, 0.5)';
+            for(let i=0; i<3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, 110);
+                const ox = (i-1)*30;
+                ctx.bezierCurveTo(-80+ox, -30, -80+ox, -190, 0+ox/2, -180);
+                ctx.bezierCurveTo(80+ox, -190, 80+ox, -30, 0, 110);
+                ctx.fill();
+            }
+        }
+
+        function drawTissueFront(ctx) {
+            ctx.fillStyle = 'rgba(233, 237, 201, 0.85)';
+            ctx.beginPath();
+            ctx.moveTo(0, 160);
+            ctx.quadraticCurveTo(-90, 60, -80, -40);
+            ctx.quadraticCurveTo(0, 20, 80, -40);
+            ctx.quadraticCurveTo(90, 60, 0, 160);
+            ctx.fill();
+
+            // Visible "crimped" texture
+            ctx.strokeStyle = 'rgba(0,0,0,0.05)';
+            ctx.lineWidth = 0.5;
+            for(let i=-70; i<70; i+=3) {
+                ctx.beginPath(); ctx.moveTo(i, -20); ctx.lineTo(i*1.2, 140); ctx.stroke();
+            }
+
+            drawSatinRibbon(ctx);
+        }
+
+        // --- LAYERED TISSUE ---
+        function drawTissueBack(ctx) {
+            // Cream layer
+            ctx.fillStyle = 'rgba(255, 253, 240, 0.8)';
+            ctx.beginPath();
+            ctx.moveTo(0, 100);
+            ctx.bezierCurveTo(-110, -50, -110, -200, 0, -200);
+            ctx.bezierCurveTo(110, -200, 110, -50, 0, 100);
+            ctx.fill();
+
+            // Sage layer offset
+            ctx.fillStyle = 'rgba(233, 237, 201, 0.7)';
+            ctx.beginPath();
+            ctx.moveTo(0, 100);
+            ctx.bezierCurveTo(-90, -40, -90, -180, 0, -170);
+            ctx.bezierCurveTo(90, -180, 90, -40, 0, 100);
+            ctx.fill();
+        }
+
+        function drawTissueFront(ctx) {
+            // Fragile looking front folds
+            ctx.fillStyle = 'rgba(233, 237, 201, 0.9)';
+            ctx.beginPath();
+            ctx.moveTo(0, 150);
+            ctx.quadraticCurveTo(-80, 50, -70, -30);
+            ctx.quadraticCurveTo(0, 10, 70, -30);
+            ctx.quadraticCurveTo(80, 50, 0, 150);
+            ctx.fill();
+
+            drawSatinRibbon(ctx);
         }
 
         function drawNaturalTie(ctx) {
@@ -2574,7 +2943,6 @@ Every moment with you feels like a dream I never want to wake up from..."
                         // 3. Hide Unwanted Elements (Title, Contents List, and Generate Link Button)
                         const elementsToHide = [
                             'preview-title', 
-                            'preview-contents-list', 
                             'btn-generate-link'
                         ];
                         elementsToHide.forEach(id => {
